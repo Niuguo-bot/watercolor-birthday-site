@@ -84,43 +84,52 @@ for(let index=0;index<100;index++){let h=(index+.5)/100,p=helixPoint(h,0);beads.
 // 杉树的短羽状枝簇：中心小枝、两侧细叶、簇状尖梢共同构成叶形。
 const firSprays=[];
 const firPalettes=[['#abc5d1','#edf2ed','#6f92a6'],['#c5d9df','#fbf3df','#9eb7c2'],['#b8ced8','#f2f4e9','#7b9eb2'],['#d4e1e2','#fff3dc','#a4bac3']];
-const firSprites=firPalettes.map((palette,variant)=>{
- const c=document.createElement('canvas');c.width=160;c.height=88;const g=c.getContext('2d');
- g.lineCap='round';g.strokeStyle=palette[2];g.globalAlpha=.55;g.lineWidth=1.5;g.beginPath();g.moveTo(12,47);g.bezierCurveTo(54,44,105,47,149,41);g.stroke();
- for(let side of [-1,1])for(let j=0;j<36;j++){
-  let q=j/36,x=15+q*128,y=46-4*q+Math.sin(q*5)*2,width=(7+19*Math.sin(q*Math.PI)**.75)*(1-q*.35),jitter=Math.sin(j*8.13+variant*3+side)*2;
-  let ex=x+9+8*(1-q),ey=y+side*(width+jitter),base=.75+.5*Math.sin(q*Math.PI);
-  let grad=g.createLinearGradient(x,y,ex,ey);grad.addColorStop(0,palette[2]);grad.addColorStop(.48,palette[0]);grad.addColorStop(1,palette[1]);g.fillStyle=grad;g.globalAlpha=.87;
-  g.beginPath();g.moveTo(x-base,y);g.quadraticCurveTo(x+5,y+side*width*.65,ex,ey);g.quadraticCurveTo(x+5+base,y+side*width*.42,x+base,y);g.fill();
-  if(j%3===0){g.globalAlpha=.32;g.strokeStyle=palette[1];g.lineWidth=.6;g.beginPath();g.moveTo(x+1,y);g.lineTo(ex,ey);g.stroke();}
+const firSprites=Array.from({length:24},(_,variant)=>{
+ const palette=firPalettes[variant%4],kind=Math.floor(variant/4),c=document.createElement('canvas');c.width=480;c.height=264;const g=c.getContext('2d');g.scale(3,3);
+ let seed=98231+variant*7213;const rnd=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296};
+ const bow=[-5,6,-1,9,-8,3][kind],tip=[-8,1,-5,7,-3,-11][kind];
+ const ax=q=>({x:12+q*136,y:45+tip*q+bow*Math.sin(q*Math.PI)});
+ const slope=q=>(tip+bow*Math.PI*Math.cos(q*Math.PI))/136;
+ // Needles occupy a cylinder, not two mirrored rows. Far needles are short in projection.
+ const leaves=[],count=[19,16,22,14,18,17][kind];
+ for(let j=0;j<count;j++){
+  let q=(j+.2+rnd()*.55)/count;
+  const phi=j*2.39996+variant*.59+(rnd()-.5)*.42;
+  const radial=Math.sin(phi),depth=Math.cos(phi),p=ax(q);
+  const taper=Math.pow(.32+.68*Math.sin(Math.PI*(.09+q*.88)),.65);
+  const juvenile=kind===2||kind===4;
+  const length=(juvenile?24:28)*taper*(.62+rnd()*.83)*(kind===3?.9:1);
+  const push=(juvenile?6:4)+rnd()*8;
+  const dx=push+depth*length*.22,dy=radial*length*(.76+kind*.035)+slope(q)*dx;
+  const half=(3.0+rnd()*2.8)*(depth>0?1.15:.83)*(kind===3?.82:1);
+  leaves.push({x:p.x,y:p.y+radial*1.2,dx,dy,half,depth,curve:(rnd()-.5)*3.4,light:rnd(),q});
  }
- g.globalAlpha=.65;g.strokeStyle=palette[0];g.lineWidth=1;g.beginPath();g.moveTo(130,43);g.lineTo(154,39);g.stroke();
- // Dry pencil strokes and paper tooth are baked onto each branch, so they turn
- // with the foliage and never shimmer over the portraits or the falling snow.
- g.save();g.globalCompositeOperation='source-atop';
- let textureSeed=314159+variant*761;
- const textureRandom=()=>{textureSeed=(textureSeed*1664525+1013904223)>>>0;return textureSeed/4294967296};
- for(let i=0;i<1150;i++){
-  const x=textureRandom()*160,y=textureRandom()*88;
-  g.globalAlpha=.06+textureRandom()*.14;g.fillStyle=i%4?'#fff4e4':palette[2];
-  g.fillRect(x,y,.5+textureRandom()*.85,.35+textureRandom()*.65);
- }
- for(let i=0;i<110;i++){
-  const x=textureRandom()*155,y=textureRandom()*88;
-  g.globalAlpha=.10+textureRandom()*.11;g.strokeStyle=i%3?palette[1]:palette[2];
-  g.lineWidth=.45+textureRandom()*.45;
-  g.beginPath();g.moveTo(x,y);g.lineTo(x+5+textureRandom()*14,y-1-textureRandom()*3);g.stroke();
- }
- // Broken washes preserve the ivory paper between warm pigment layers.
- for(let i=0;i<6;i++){
-  const x=20+textureRandom()*120,y=15+textureRandom()*58;
-  const wash=g.createRadialGradient(x,y,0,x,y,9+textureRandom()*12);
-  wash.addColorStop(0,i%2?palette[1]:palette[0]);wash.addColorStop(1,'rgba(255,244,228,0)');
-  g.globalAlpha=.16;g.fillStyle=wash;g.fillRect(0,0,160,88);
- }
- g.restore();return c;
+ const drawNeedle=n=>{
+  const {x,y,dx,dy,half,depth,curve}=n,ex=x+dx,ey=y+dy,mag=Math.hypot(dx,dy)||1,nx=-dy/mag,ny=dx/mag;
+  const midx=x+dx*.54+nx*curve,midy=y+dy*.54+ny*curve;
+  // Matte pigment in a narrow tapered strip. Individual widths and tips differ.
+  const ink=g.createLinearGradient(x,y,ex,ey);ink.addColorStop(0,palette[2]);ink.addColorStop(.58,palette[0]);ink.addColorStop(1,n.light>.94?palette[1]:palette[0]);
+  g.globalAlpha=depth<-.2?.96:1;g.fillStyle=ink;g.beginPath();g.moveTo(x-nx*half*.4,y-ny*half*.4);
+  g.bezierCurveTo(x+dx*.25-nx*half,y+dy*.25-ny*half,x+dx*.83-nx*half*.66,y+dy*.83-ny*half*.66,ex-nx*half*.13,ey-ny*half*.13);
+  g.quadraticCurveTo(ex+dx/mag*.4,ey+dy/mag*.4,ex+nx*half*.16,ey+ny*half*.16);
+  g.bezierCurveTo(x+dx*.83+nx*half*.66,y+dy*.83+ny*half*.66,x+dx*.25+nx*half,y+dy*.25+ny*half,x+nx*half*.4,y+ny*half*.4);g.closePath();g.fill();
+  if(depth>.15&&n.light>.75){g.globalAlpha=.13;g.strokeStyle=palette[1];g.lineWidth=.27;g.beginPath();g.moveTo(x+dx*.25,y+dy*.25);g.quadraticCurveTo(midx,midy,ex-dx*.12,ey-dy*.12);g.stroke();}
+ };
+ leaves.filter(n=>n.depth<0).sort((a,b)=>a.depth-b.depth).forEach(drawNeedle);
+ g.lineCap='round';g.strokeStyle=palette[2];g.globalAlpha=.78;g.lineWidth=1.65;g.beginPath();for(let j=0;j<=38;j++){const p=ax(j/38);j?g.lineTo(p.x,p.y):g.moveTo(p.x,p.y)}g.stroke();g.strokeStyle='#bdc7c9';g.lineWidth=.42;g.globalAlpha=.5;g.stroke();
+ leaves.filter(n=>n.depth>=0).sort((a,b)=>a.depth-b.depth).forEach(drawNeedle);
+ // Small radial terminal growth follows the axis; no equally spaced comb tips.
+ for(let j=0;j<5;j++){const p=ax(.86+rnd()*.11),phi=j*2.4,len=7+rnd()*7;drawNeedle({x:p.x,y:p.y,dx:len,dy:Math.sin(phi)*(3+rnd()*5)+slope(.94)*len,half:2.1+rnd()*1.6,depth:Math.cos(phi),curve:(rnd()-.5)*1.2,light:rnd()});}
+ // Selected mature sprigs fork into shorter lateral shoots, as in the third reference.
+ if(kind===1||kind===3||kind===5){for(let b=0;b<(kind===3?2:1);b++){
+  const root=ax(.34+b*.26),side=(kind===1?-1:1)*(b%2?-1:1),vx=27+rnd()*11,vy=side*(10+rnd()*9);
+  g.globalAlpha=.65;g.strokeStyle=palette[2];g.lineWidth=.7;g.beginPath();g.moveTo(root.x,root.y);g.quadraticCurveTo(root.x+vx*.48,root.y+vy*.7,root.x+vx,root.y+vy);g.stroke();
+  const angle=Math.atan2(vy,vx),co=Math.cos(angle),si=Math.sin(angle);
+  for(let j=0;j<7;j++){const q=(j+.3+rnd()*.4)/8,phi=j*2.4,forward=3+rnd()*4,lateral=Math.sin(phi)*(5+rnd()*6);drawNeedle({x:root.x+vx*q,y:root.y+vy*q,dx:co*forward-si*lateral,dy:si*forward+co*lateral,half:1.7+rnd()*1.4,depth:Math.cos(phi),curve:0,light:rnd()});}
+ }}
+ g.save();g.globalCompositeOperation='source-atop';for(let j=0;j<60;j++){g.globalAlpha=.02+rnd()*.035;g.fillStyle=j%4?palette[1]:palette[2];g.fillRect(rnd()*160,rnd()*88,.22+rnd()*.55,.15+rnd()*.3)}g.restore();return c;
 });
-const firShadowSprites=firSprites.map(source=>{let c=document.createElement('canvas');c.width=160;c.height=88;let g=c.getContext('2d');g.drawImage(source,0,0);g.globalCompositeOperation='source-in';let shade=g.createLinearGradient(0,0,0,88);shade.addColorStop(0,'rgba(139,161,176,.05)');shade.addColorStop(.48,'rgba(123,146,163,.23)');shade.addColorStop(1,'rgba(162,182,192,.11)');g.fillStyle=shade;g.fillRect(0,0,160,88);return c;});
+const firShadowSprites=firSprites.map(source=>{let c=document.createElement('canvas');c.width=480;c.height=264;let g=c.getContext('2d');g.scale(3,3);g.drawImage(source,0,0,160,88);g.globalCompositeOperation='source-in';let shade=g.createLinearGradient(0,0,0,88);shade.addColorStop(0,'rgba(139,161,176,.05)');shade.addColorStop(.48,'rgba(123,146,163,.23)');shade.addColorStop(1,'rgba(162,182,192,.11)');g.fillStyle=shade;g.fillRect(0,0,160,88);return c;});
 for(let bi=0;bi<branches.length;bi++){
  const branch=branches[bi];
  for(let k=4;k<48;k+=7){let p=branch.pts[k],previous=branch.pts[k-2],az=Math.atan2(p.z-previous.z,p.x-previous.x);
@@ -135,6 +144,27 @@ for(let bi=0;bi<branches.length;bi++){
 }
 // 外层只疏去部分枝簇，内部密度保留；长短、俯仰与侧向均错开。
 for(let i=firSprays.length-1;i>=0;i--){let spray=firSprays[i],radial=Math.hypot(spray.p.x,spray.p.z)/Math.max(1,radius(spray.p.h));if(radial>.68&&rand()<.29){firSprays.splice(i,1);continue;}spray.end.y+=range(-4,4);spray.length*=range(.86,1.1);}
+for(let i=0;i<firSprays.length;i++){
+ const spray=firSprays[i],p=spray.p;
+ const hash=Math.abs(Math.sin(p.x*12.9898+p.z*78.233+p.y*.23)*43758.5453)%1;
+ spray.variant=spray.color+4*Math.min(5,Math.floor(hash*6));
+}
+// Density study: retain all core sprigs and tip anchors, selectively open outer overlaps.
+const densityStudy={before:firSprays.length,coreBefore:0,coreAfter:0,outerBefore:0,outerAfter:0};
+for(let i=firSprays.length-1;i>=0;i--){
+ const s=firSprays[i],p=s.p,r=Math.hypot(p.x,p.z)/Math.max(1,radius(p.h));
+ const core=r<.58;
+ if(core){densityStudy.coreBefore++;densityStudy.coreAfter++;continue;}
+ densityStudy.outerBefore++;
+ const hash=Math.abs(Math.sin(p.x*53.17+p.z*17.73+p.y*.219)*17291.317)%1;
+ const cluster=.5+.5*Math.sin(Math.atan2(p.z,p.x)*4.1+p.h*23);
+ const chance=r>.82?.38+.20*cluster:.58+.18*cluster;
+ // Keep the furthest tips so that the tree outline remains intact.
+ const tip=r>.94;
+ if(!tip&&hash>chance){firSprays.splice(i,1);continue;}
+ densityStudy.outerAfter++;
+}
+densityStudy.after=firSprays.length;
 // 微型针叶已经绘在枝簇纹理中，避免逐帧重复绘制数万次。
 const visibleLights=lights.filter((p,i)=>i%24===0);
 function drawFirSprays(t,fill){
@@ -142,8 +172,8 @@ function drawFirSprays(t,fill){
  ctx.save();ctx.globalCompositeOperation='source-over';let rot=rotation(t),c=Math.cos(rot),s=Math.sin(rot);
  const sorted=firSprays.map(spray=>({spray,z:spray.p.z*c-spray.p.x*s})).sort((a,b)=>a.z-b.z);
  for(const {spray,z} of sorted){let [x,y]=project(spray.p,t),[ex,ey]=project(spray.end,t),depth=clamp(.5+.5*z/Math.max(1,radius(spray.p.h))),length=spray.length*1.23,breadth=spray.length*.87;ctx.save();ctx.translate(x,y);ctx.rotate(Math.atan2(ey-y,ex-x));
-  ctx.globalAlpha=fade*(.28+.035*(1-depth));ctx.drawImage(firShadowSprites[spray.color],-length*.12,-breadth*.43,length*1.07,breadth);
-  ctx.globalAlpha=fade*(.86+.06*depth);ctx.drawImage(firSprites[spray.color],-length*.09,-breadth*.5,length,breadth);ctx.restore();}
+  ctx.globalAlpha=fade*(.28+.035*(1-depth));ctx.drawImage(firShadowSprites[spray.variant],-length*.12,-breadth*.43,length*1.07,breadth);
+  ctx.globalAlpha=fade*(.86+.06*depth);ctx.drawImage(firSprites[spray.variant],-length*.09,-breadth*.5,length,breadth);ctx.restore();}
  ctx.restore();
 }
 // 预绘不同转角的细密枝叶，播放时平滑混合相邻转角。
@@ -162,8 +192,8 @@ function createFoliageRenderer(){
  gl.attachShader(program,compile(gl.FRAGMENT_SHADER,'precision mediump float;uniform sampler2D u_atlas;varying vec2 v_uv;varying float v_alpha;void main(){gl_FragColor=texture2D(u_atlas,v_uv)*v_alpha;}'));
  gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));
  gl.useProgram(program);gl.disable(gl.DEPTH_TEST);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
- const atlas=document.createElement('canvas');atlas.width=656;atlas.height=184;const ink=atlas.getContext('2d');
- for(let i=0;i<4;i++){ink.drawImage(firSprites[i],i*164+2,2);ink.drawImage(firShadowSprites[i],i*164+2,94)}
+ const atlas=document.createElement('canvas');atlas.width=3936;atlas.height=1656;const ink=atlas.getContext('2d');ink.scale(3,3);
+ for(let i=0;i<24;i++){for(const shadow of [false,true]){const slot=i+(shadow?24:0);ink.drawImage(shadow?firShadowSprites[i]:firSprites[i],(slot%8)*164+2,Math.floor(slot/8)*92+2,160,88)}}
  const texture=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,texture);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);
  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,atlas);
  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
@@ -173,7 +203,7 @@ function createFoliageRenderer(){
  const vertices=new Float32Array(firSprays.length*2*6*5),indices=[0,1,2,0,2,3];let cursor=0;
  const ordered=firSprays.map(spray=>({spray,z:0}));
  function quad(x,y,cos,sin,left,top,w,h,color,shadow,alpha){
-  const u0=(color*164+2)/656,u1=(color*164+162)/656,v0=(shadow?94:2)/184,v1=(shadow?182:90)/184;
+  const slot=color+(shadow?24:0),col=slot%8,row=Math.floor(slot/8),u0=(col*164+2)/1312,u1=(col*164+162)/1312,v0=(row*92+2)/552,v1=(row*92+90)/552;
   const coords=[[left,top,u0,v0],[left+w,top,u1,v0],[left+w,top+h,u1,v1],[left,top+h,u0,v1]];
   for(const i of indices){const p=coords[i];vertices[cursor++]=x+p[0]*cos-p[1]*sin;vertices[cursor++]=y+p[0]*sin+p[1]*cos;vertices[cursor++]=p[2];vertices[cursor++]=p[3];vertices[cursor++]=alpha}
  }
@@ -187,8 +217,8 @@ function createFoliageRenderer(){
    const p=spray.p,e=spray.end,x=360+p.x*c+p.z*s+sway,y=p.y+z*.105+bob;
    const ex=360+e.x*c+e.z*s+sway,ey=e.y+(e.z*c-e.x*s)*.105+bob;
    const angle=Math.atan2(ey-y,ex-x),cos=Math.cos(angle),sin=Math.sin(angle),depth=clamp(.5+.5*z/Math.max(1,radius(p.h))),length=spray.length*1.23,breadth=spray.length*.87;
-   quad(x,y,cos,sin,-length*.12,-breadth*.43,length*1.07,breadth,spray.color,true,.23+.03*(1-depth));
-   quad(x,y,cos,sin,-length*.09,-breadth*.5,length,breadth,spray.color,false,.92+.05*depth);
+   quad(x,y,cos,sin,-length*.12,-breadth*.43,length*1.07,breadth,spray.variant,true,.23+.03*(1-depth));
+   quad(x,y,cos,sin,-length*.09,-breadth*.5,length,breadth,spray.variant,false,.92+.05*depth);
   }
   gl.bufferData(gl.ARRAY_BUFFER,vertices,gl.DYNAMIC_DRAW);gl.drawArrays(gl.TRIANGLES,0,cursor/5);
   return surface;

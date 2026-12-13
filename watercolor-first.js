@@ -25,12 +25,12 @@
    if(disposed||event.source!==iframe.contentWindow||(location.protocol!=='file:'&&event.origin!==location.origin))return;
    if(event.data?.type==='watercolor-ready'){ready=true;if(queued)send({action:'start'});sync();}
    if(event.data?.type==='watercolor-complete'){
-    document.getElementById('story-line').textContent='聊了很久，饭没怎么吃。';
+    document.getElementById('story-line').textContent='';
     sceneInteracted=true;button.hidden=true;finishVideoMemory('');
    }
   };
   button.onclick=()=>{if(button.disabled)return;button.disabled=true;button.textContent='两个人在聊…';sceneInteracted=true;queued=true;if(ready){send({action:'start'});sync();}};
-  document.getElementById('story-copy').textContent='我想挨着你坐，但没敢。';
+  document.getElementById('story-copy').textContent='聊了很久，饭没怎么吃。';
   document.getElementById('story-line').textContent='';
   window.addEventListener('message',receive);
   const pauseButton=document.getElementById('story-pause');pauseButton.addEventListener('click',sync);

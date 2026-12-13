@@ -51,20 +51,37 @@
    ctx.closePath();ctx.clip();
   }
 
+  // Long directional swims; turn only at an inset glass edge, never at a random mid-tank waypoint.
+  const routes=fish.map((f,i)=>{let seed=1597+i*7919;const random=()=>{seed^=seed<<13;seed^=seed>>>17;seed^=seed<<5;return (seed>>>0)/4294967296;};const x=.06+random()*.88,y=.08+random()*.84;return {random,x,y,fromX:x,fromY:y,toX:x,toY:y,start:-1,duration:0,hold:0,face:i%2?1:-1,direction:i%2?1:-1,turns:0,previous:time};});
   function drawFish(f){
-   const n=f.index,cyc=(time/f.period+f.phase)%1,goingRight=cyc<.5;
-   const progress=goingRight?cyc*2:(1-cyc)*2;
-   const img=pictures[f.type],size=f.scale*(n%3===0?.86:1),w=img.width*size,h=img.height*size;
-   // Whole fish (including fins) stays within the inner glass, with a safety margin.
+   const n=f.index,r=routes[f.tank*18+n],img=pictures[f.type],size=f.scale*(n%3===0?.86:1),w=img.width*size,h=img.height*size;
+   if(r.start<0||time>=r.start+r.duration+r.hold){
+    r.fromX=r.x;r.fromY=r.y;
+    if(r.start>=0){r.direction=-r.direction;r.turns++;}
+    // Different endpoints, depths and speeds prevent the school moving in unison.
+    const direction=r.direction;
+    r.toX=direction>0?.88+r.random()*.07:.05+r.random()*.07;
+    if(r.start<0&&Math.abs(r.toX-r.x)<.18){r.direction=-direction;r.face=r.direction;r.toX=r.direction>0?.88+r.random()*.07:.05+r.random()*.07;}
+    r.toY=Math.max(.08,Math.min(.92,r.y+(r.random()-.5)*.48));
+    r.duration=Math.max(5.5,Math.abs(r.toX-r.x)/(.027+r.random()*.022));
+    r.hold=.35+r.random()*.65;
+    r.bend=(r.random()-.5)*.14;r.start=time;
+   }
+   const p=Math.max(0,Math.min(1,(time-r.start)/r.duration)),q=p*p*p*(p*(p*6-15)+10);
+   r.x=r.fromX+(r.toX-r.fromX)*q;
+   r.y=Math.max(.03,Math.min(.97,r.fromY+(r.toY-r.fromY)*q+Math.sin(Math.PI*q)*r.bend));
+   const desired=r.toX>=r.fromX?1:-1,dt=Math.max(0,time-r.previous);r.previous=time;
+   r.face+=(desired-r.face)*(1-Math.exp(-dt*3.8));
+   // Rotated fin bounds stay inset from the glass on all sides.
+   const insetX=w/2+h*.12+12,insetY=h/2+w*.12+12;
    const xmin=f.tank===0?277:380,xmax=742;
-   const x=xmin+w/2+8+progress*(xmax-xmin-w-16);
-   const top=f.tank===0?552:1074-(x-313)*63/435;
-   const bottom=f.tank===0?792:1350-(x-317)*102/431;
-   const lane=.09+((n*7)%18)/17*.82;
-   const y=top+h/2+8+lane*(bottom-top-h-16)+Math.sin(time*.5+f.phase*6.28)*f.bob;
-   ctx.save();ctx.globalAlpha=n%3===0?.72:.94;ctx.translate(x,y);
-   ctx.rotate(Math.sin(time*.4+n)*.025);
-   ctx.scale((goingRight?1:-1)*(f.type==='U2'?-1:1),1);ctx.drawImage(img,-w/2,-h/2,w,h);ctx.restore();
+   const x=xmin+insetX+r.x*Math.max(0,xmax-xmin-2*insetX);
+   const top=f.tank===0?552:1074-(x-313)*63/435,bottom=f.tank===0?792:1350-(x-317)*102/431;
+   const y=top+insetY+r.y*Math.max(0,bottom-top-2*insetY);
+   const pitch=Math.max(-.12,Math.min(.12,(r.toY-r.fromY)*.26*desired));
+   ctx.save();ctx.globalAlpha=n%3===0?.72:.94;ctx.translate(x,y);ctx.rotate(pitch);
+   ctx.scale(r.face*(f.type==='U2'?-1:1),1);ctx.drawImage(img,-w/2,-h/2,w,h);ctx.restore();
+   r.screen={x,y,w,h,direction:desired,u:r.x,v:r.y,turns:r.turns};
   }
   function drawRobot(){
    const cycle=(time%24)/24,goingRight=cycle<.5;
@@ -92,7 +109,7 @@
    if(loaded&&!frozen){if(!reduced.matches)time+=dt;if(hugTime!==null&&characterAnimations.length)hugTime=Number(characterAnimations[0].currentTime||0)/1000;}
    if(hugTime!==null&&hugTime>=(reduced.matches?.3:2.2)&&!completed&&!frozen){completed=true;art.dataset.pose='hugged';legacy.classList.add('paper-complete');finishVideoMemory('');}
    if(loaded&&!frozen&&now-drawAt>=30){const started=performance.now();render();const cost=performance.now()-started;motionStats.drawCount++;motionStats.totalDrawMs+=cost;motionStats.maxDrawMs=Math.max(motionStats.maxDrawMs,cost);drawAt=now;}
-   state.time=time;state.hugTime=hugTime;state.pose=art.dataset.pose;state.motionStats=motionStats;
+   state.time=time;state.hugTime=hugTime;state.pose=art.dataset.pose;state.motionStats=motionStats;state.fish=routes.map(r=>r.screen);
    frame=requestAnimationFrame(tick);
   };
   ready.then(()=>{if(disposed)return;loaded=true;state.ready=true;render();art.classList.add('ready');}).catch(error=>{console.error('Aquarium preview artwork failed',error);});
