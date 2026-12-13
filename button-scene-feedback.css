@@ -1,0 +1,168 @@
+button,
+a.button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.scene-feedback {
+  --feedback-ink: #7b94a0;
+  --feedback-wash: #8e9f9c40;
+  position: relative;
+  isolation: isolate;
+  transition: scale 160ms ease, translate 160ms ease, box-shadow 160ms ease, filter 160ms ease;
+}
+
+.scene-feedback > .feedback-ripple {
+  position: absolute;
+  inset: -5px;
+  border: 1px solid color-mix(in srgb, var(--feedback-ink) 42%, transparent);
+  border-radius: inherit;
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--feedback-ink) 8%, transparent);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.scene-feedback::after {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border: 1px solid color-mix(in srgb, var(--feedback-ink) 32%, transparent);
+  border-radius: inherit;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.scene-feedback.is-pressed {
+  animation: scene-press-settle 280ms cubic-bezier(.23,1,.32,1) both;
+  filter: saturate(1.03) brightness(1.01);
+}
+
+.scene-feedback.is-held {
+  animation: none !important;
+  scale: .975;
+  translate: 0 1px;
+  box-shadow: 1px 2px 0 color-mix(in srgb, var(--feedback-wash) 72%, transparent), 0 0 0 1px color-mix(in srgb, var(--feedback-ink) 10%, transparent) !important;
+  filter: saturate(1.03) brightness(1.015);
+}
+
+.scene-feedback.is-pressed > .feedback-ripple {
+  animation: scene-ripple 360ms ease-out both;
+}
+
+.scene-feedback.is-pressed::after {
+  animation: scene-ink-ring 720ms ease-out both;
+}
+
+.scene-feedback[data-feedback="welcome"] { --feedback-ink: #7b94a0; }
+.scene-feedback[data-feedback="memory"] { --feedback-ink: #a67d70; }
+.scene-feedback[data-feedback="map"] { --feedback-ink: #839b8d; }
+.scene-feedback[data-feedback="wish"] { --feedback-ink: #c48b67; }
+.scene-feedback[data-feedback="gift"] { --feedback-ink: #aa8174; }
+.scene-feedback[data-feedback="reveal"] { --feedback-ink: #b7796a; }
+.scene-feedback[data-feedback="close"] { --feedback-ink: #8e9f9c; }
+
+#begin-story.is-pressed { animation-name: scene-welcome-lift; }
+#begin-story.is-pressed::after { animation-name: scene-paper-glint; }
+
+#blow.is-pressed { animation-name: scene-candle-breath; }
+#blow.is-pressed::after { animation-name: scene-candle-ring; }
+
+#finale-open.is-pressed,
+#dialog-confirm.is-pressed { animation-name: scene-stamp; }
+
+#finale-close.is-pressed { animation-name: scene-close-settle; }
+
+.gift-card.scene-feedback.is-pressed {
+  animation-name: scene-gift-nudge;
+}
+
+.gift-card.scene-feedback.is-pressed .gift-art {
+  animation: scene-gift-art 520ms cubic-bezier(.22,.75,.3,1) both;
+}
+
+.gift-card.scene-feedback.is-pressed .open-tag {
+  animation: scene-tag-ink 420ms ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scene-feedback.is-pressed,
+  .scene-feedback.is-pressed::after,
+  .gift-card.scene-feedback.is-pressed .gift-art,
+  .gift-card.scene-feedback.is-pressed .open-tag {
+    animation-duration: 1ms !important;
+  }
+}
+
+@keyframes scene-press-settle {
+  0% { translate: 0 0; box-shadow: 3px 3px 0 var(--feedback-wash); }
+  28% { translate: 0 1px; box-shadow: 1px 2px 0 color-mix(in srgb, var(--feedback-wash) 72%, transparent); }
+  60% { translate: 0 -1px; box-shadow: 3px 3px 0 var(--feedback-wash); }
+  100% { translate: 0 0; box-shadow: 3px 3px 0 var(--feedback-wash); }
+}
+
+@keyframes scene-ink-ring {
+  0% { opacity: .68; transform: scale(.94); }
+  34% { opacity: .38; }
+  100% { opacity: 0; transform: scale(1.1); }
+}
+
+@keyframes scene-ripple {
+  0% { opacity: .5; transform: scale(.97); }
+  100% { opacity: 0; transform: scale(1.03); }
+}
+
+@keyframes scene-welcome-lift {
+  0% { translate: 0 0; rotate: 0deg; }
+  28% { translate: 0 -3px; rotate: -.5deg; }
+  62% { translate: 0 1px; rotate: .2deg; }
+  100% { translate: 0 0; rotate: 0deg; }
+}
+
+@keyframes scene-paper-glint {
+  0% { opacity: 0; transform: translateX(-12%); }
+  35% { opacity: .45; }
+  100% { opacity: 0; transform: translateX(12%); }
+}
+
+@keyframes scene-candle-breath {
+  0% { scale: 1; }
+  32% { scale: .98; }
+  64% { scale: 1.012; }
+  100% { scale: 1; }
+}
+
+@keyframes scene-candle-ring {
+  0% { opacity: .35; transform: scale(.92); }
+  100% { opacity: 0; transform: scale(1.1); }
+}
+
+@keyframes scene-gift-nudge {
+  0% { translate: 0 0; }
+  30% { translate: 0 -3px; }
+  64% { translate: 0 1px; }
+  100% { translate: 0 0; }
+}
+
+@keyframes scene-gift-art {
+  0% { translate: 0 0; }
+  45% { translate: 0 -7px; }
+  100% { translate: 0 0; }
+}
+
+@keyframes scene-tag-ink {
+  0% { opacity: .6; transform: translateY(3px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scene-stamp {
+  0% { scale: 1; rotate: 0deg; }
+  38% { scale: .98; rotate: -.7deg; }
+  70% { scale: 1.01; rotate: .3deg; }
+  100% { scale: 1; rotate: 0deg; }
+}
+
+@keyframes scene-close-settle {
+  0% { translate: 0 0; }
+  45% { translate: 0 2px; }
+  100% { translate: 0 0; }
+}

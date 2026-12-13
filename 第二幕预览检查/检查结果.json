@@ -1,0 +1,11 @@
+{
+  "errors": [],
+  "failures": [],
+  "pause": true,
+  "automaticPause": true,
+  "replay": true,
+  "keyboard": true,
+  "drag": true,
+  "collect": true,
+  "mobile": true
+}

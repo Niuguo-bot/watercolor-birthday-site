@@ -1,0 +1,12 @@
+{
+  "errors": [],
+  "failed": [],
+  "stories": 6,
+  "mapStops": 6,
+  "filmFrames": 6,
+  "aquariumAudio": true,
+  "completion": true,
+  "mapKeyboard": true,
+  "filmFlip": true,
+  "birthday": true
+}

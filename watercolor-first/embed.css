@@ -1,0 +1,6 @@
+html.embedded,html.embedded body{margin:0;width:100%;height:100%;overflow:hidden;background:transparent}
+html.embedded body:before,html.embedded aside,html.embedded header,html.embedded footer,html.embedded .journey,html.embedded .timeline{display:none!important}
+html.embedded main{display:block;width:100%;height:100%;max-width:none;min-height:0;margin:0;padding:0}
+html.embedded .art-column{width:100%;height:100%;max-width:none;margin:0}
+html.embedded .frame{width:100%;height:100%;aspect-ratio:3/4;box-shadow:none}
+html.embedded .corner{display:none}

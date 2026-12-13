@@ -1,0 +1,19 @@
+{
+  "size": [
+    {
+      "height": 156,
+      "bottom": 1064.5
+    },
+    {
+      "height": 134.15625,
+      "bottom": 1064.5
+    }
+  ],
+  "particles": 3,
+  "paused": true,
+  "open": true,
+  "overflow": false,
+  "reducedParticles": 0,
+  "errors": [],
+  "originalsUnchanged": true
+}

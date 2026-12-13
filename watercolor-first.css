@@ -1,0 +1,12 @@
+/* User's original watercolor; paper hinge entrance, no image warp. */
+#story-dialog.watercolor-dialog .story-paper{background:#f5eddf}
+#story-dialog.watercolor-dialog #story-scene{height:auto;min-height:0;max-width:390px;margin:14px auto 18px;overflow:visible;background:none;aspect-ratio:3/4;perspective:none}
+#story-dialog.watercolor-dialog .watercolor-theatre{position:relative;width:100%!important;height:100%!important;aspect-ratio:3/4;min-height:0;overflow:visible;background:none;border:0;box-shadow:0 5px 18px #77583a25;transform:none!important;animation:none!important}
+.watercolor-frame{display:block;width:100%;height:100%;border:0;background:#f0e2cb}
+#story-dialog.watercolor-dialog #story-copy{font-size:13px;line-height:1.8;text-align:center;margin:6px 0 12px}
+#story-dialog.watercolor-dialog .paper-party-layer{display:none!important}
+#story-dialog.watercolor-dialog #story-actions{margin-top:12px}
+#story-dialog.watercolor-dialog #continue-chat{background:#e5d5bd;color:#725444;border-color:#c5ac8f}
+.film-front.watercolor-film{background:#efe4d3}
+.watercolor-film img{display:block;height:100%;width:100%;object-fit:contain}
+@media(max-width:600px){#story-dialog.watercolor-dialog #story-scene{max-width:330px;width:100%}#story-dialog.watercolor-dialog .story-paper{padding-left:16px;padding-right:16px}}

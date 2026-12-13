@@ -1,0 +1,18 @@
+#story-dialog.watercolor-aquarium-dialog #story-scene{height:auto!important;min-height:0!important;width:100%;max-width:410px;aspect-ratio:1329/1774;margin:14px auto 18px;overflow:hidden;background:#26282a;perspective:1200px;contain:layout paint}
+.watercolor-aquarium-dialog #story-scene>.paper-theatre{display:none!important}
+.wc-aquarium-stage{position:relative;width:100%;height:100%;overflow:hidden;isolation:isolate;transform-origin:8% 50%;animation:wc-room-unfold .9s both}
+.wc-aquarium-stage>img,.wc-aquarium-stage>canvas{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:fill;pointer-events:none}
+.wc-aquarium-stage>canvas{opacity:0}.wc-aquarium-stage.ready>canvas{opacity:1}
+.wc-aquarium-stage.is-paused{animation-play-state:paused!important}
+@media(max-width:600px){#story-dialog.watercolor-aquarium-dialog #story-scene{max-width:330px}.watercolor-aquarium-dialog .story-paper{padding-left:16px;padding-right:16px}}
+@media(prefers-reduced-motion:reduce){.wc-aquarium-stage{animation:none!important}}
+
+/* Static room + independent composited character layers; only water/robot repaint. */
+.wc-aquarium-stage>.wc-room{z-index:0;visibility:visible}
+.wc-aquarium-stage>canvas{z-index:1}
+.wc-aquarium-stage .wc-boy{position:absolute;left:35.4402%;top:39.0643%;width:30.1731%;height:42.221%;z-index:2;pointer-events:none}
+.wc-boy>img{display:block;width:100%;height:100%}
+.wc-aquarium-stage .wc-girl{position:absolute;left:71.3318%;top:32.891%;width:25.225%;height:49.434%;z-index:3;pointer-events:none;transform:translate3d(0,0,0)}
+.wc-girl-body{position:absolute;inset:0;width:100%;height:100%}
+.wc-girl-shadow{position:absolute;left:21.96%;top:97.15%;width:59.66%;height:5.59%}
+.wc-aquarium-stage>.wc-embrace{z-index:4;opacity:0}

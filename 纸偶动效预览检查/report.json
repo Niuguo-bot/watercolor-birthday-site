@@ -1,0 +1,51 @@
+{
+  "stocking": "assets/reference-paper-ornaments/collection-stocking-clean.png",
+  "title": "第一次见你",
+  "images": [
+    {
+      "src": "watercolor-fishing/assets/base-clean.png",
+      "loaded": true
+    },
+    {
+      "src": "watercolor-fishing/assets/props/gear-backpack.png",
+      "loaded": true
+    },
+    {
+      "src": "watercolor-fishing/assets/props/fish-bucket.png",
+      "loaded": true
+    },
+    {
+      "src": "watercolor-fishing/assets/props/red-bucket.png",
+      "loaded": true
+    },
+    {
+      "src": "watercolor-fishing/assets/boy-high.png",
+      "loaded": true
+    },
+    {
+      "src": "watercolor-fishing/assets/boy-mid.png",
+      "loaded": true
+    },
+    {
+      "src": "watercolor-fishing/assets/boy-low.png",
+      "loaded": true
+    },
+    {
+      "src": "watercolor-fishing/assets/fg-occlusion.png",
+      "loaded": true
+    }
+  ],
+  "paused": true,
+  "finalPose": "high",
+  "cycle": "3",
+  "collectEnabled": true,
+  "waterLayers": 1,
+  "replay": "mid",
+  "mobile": {
+    "width": 330,
+    "height": 440.484375,
+    "ratio": 0.7491752687027775,
+    "overflow": false
+  },
+  "errors": []
+}

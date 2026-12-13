@@ -1,0 +1,13 @@
+.bubu-map-decoration{display:block;width:100px;height:94px;object-fit:contain;margin:8px auto 0;transform:rotate(-5deg);filter:drop-shadow(2px 4px 1px #a88c6322);pointer-events:none}
+.bubu-birthday-decoration{position:absolute;right:max(12px,calc(50% - 380px));top:48px;width:84px;height:84px;object-fit:contain;transform:rotate(8deg);pointer-events:none;filter:drop-shadow(2px 4px 1px #a88c6322)}
+#video-birthday{position:relative}
+#story-nodes{grid-template-rows:repeat(3,150px)!important;grid-auto-rows:150px;gap:22px 8px!important;padding-bottom:28px!important}
+#story-nodes>.story-node{top:0!important;grid-column:auto!important;justify-self:center!important}
+#story-nodes>.story-node:last-child{grid-column:auto!important}
+.story-map{min-height:620px!important}
+.story-route{height:85%!important}
+#memory-caption:empty,#story-line:empty,.replica-hint:empty,#film-status:empty{display:none}
+[hidden]{display:none!important}
+.paper-chapter,.paper-scene-caption{display:none}
+@media(max-width:700px){#story-nodes{grid-template-rows:repeat(3,145px)!important;gap:18px 0!important}.story-map{min-height:585px!important}.bubu-map-decoration{width:72px;height:62px;margin:0 auto}.bubu-birthday-decoration{width:54px;height:54px;top:56px;right:9px}.story-copy{font-size:13px;line-height:1.65}}
+

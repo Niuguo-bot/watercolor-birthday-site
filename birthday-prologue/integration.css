@@ -1,0 +1,10 @@
+#birthday-prologue{display:none}
+body[data-stage="birthday-prologue"] main>#birthday-prologue{display:block!important;position:fixed;inset:0;width:100%;height:100dvh;z-index:100;margin:0;padding:0;background:#17100b;isolation:isolate}
+#birthday-prologue iframe{display:block;width:100%;height:100%;border:0;background:#17100b}
+body[data-stage="birthday-prologue"]{overflow:hidden;background:#17100b}
+body[data-stage="birthday-prologue"] .video-nav,body[data-stage="birthday-prologue"] footer,body[data-stage="birthday-prologue"] #lyrics{display:none!important}
+body[data-stage="birthday-prologue"] .topbar{position:fixed;right:0;top:0;z-index:110;margin:0;background:transparent}
+body[data-stage="birthday-prologue"] .topbar button{color:#f4e2c2;border-color:#998471;background:#2b2016c9}
+.birthday-prologue-back{position:absolute;top:23px;left:24px;z-index:2;width:40px;height:40px;padding:0;border:1px solid #b49c7244;border-radius:50%;background:#24190d66;color:#eddbb8;font-size:20px;cursor:pointer}
+.birthday-prologue-back:focus-visible{outline:2px dashed #f3dba9;outline-offset:4px}
+@media(max-width:700px){.birthday-prologue-back{top:12px;left:14px;width:36px;height:36px}}

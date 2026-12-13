@@ -1,0 +1,137 @@
+.paper-scene-details{position:absolute;inset:0;width:800px;height:460px;pointer-events:none;overflow:visible}
+.detail-back{z-index:2}.detail-front{z-index:10}
+.detail-card{filter:drop-shadow(1px 1px 0 #bca58155) drop-shadow(2px 4px 2px #795a3830)}
+.theatre-1 .detail-card,.theatre-5 .detail-card{filter:drop-shadow(2px 4px 2px #071b2c66)}
+.detail-street-lamp path[fill="#d7c58d"]{opacity:.11}
+.detail-desk-items{visibility:hidden}.paper-theatre:has(.paper-desk.placed) .detail-desk-items{visibility:visible}
+.home-kitty{visibility:hidden}.paper-theatre:has(.paper-monitor.placed) .home-kitty{visibility:visible}
+.theatre-2 .moving-boy{left:535px}.theatre-2 .moving-girl{left:650px}
+.theatre-2 .paper-desk{left:125px;width:324px}.theatre-2 .paper-desk:after{box-shadow:284px 0 #9c7e61}
+.theatre-2 .paper-chair{top:285px}.theatre-2 .detail-front{z-index:6}
+.theatre-2 .paper-monitor{left:225px}
+.theatre-2 .paper-desk{background:#f1f0e8;border-color:#fffdf5;box-shadow:4px 4px #b8c0b5}
+.theatre-2 .paper-desk:after{background:#d7ddd2;box-shadow:284px 0 #d7ddd2}
+.theatre-3{background:radial-gradient(ellipse at 50% 48%,#d5dec8,#a4b69e)}
+.theatre-3 .paper-platform{background:#b8b398}
+.theatre-3 .paper-creek{background:linear-gradient(160deg,#a3b29a,#919f81 40%,#b8b99a);border-bottom-color:#7c927b}
+.creek-bed-print{position:absolute;inset:0;width:100%;height:100%;border-radius:inherit;overflow:hidden;opacity:.88}
+.theatre-3 .paper-bank{background:#bab595}
+.home-pegboard{visibility:hidden}.paper-theatre:has(.paper-desk.placed) .home-pegboard{visibility:visible}
+.theatre-2 .paper-box{left:475px;top:350px;width:63px;height:44px;padding:6px}
+.theatre-2 .paper-room-wall>span{right:160px;top:19px;font-size:9px}
+.detail-tank-habitat{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.paper-tank .paper-fish,.paper-tank .paper-bubbles{z-index:1}
+.aquarium-fish-school{position:absolute;inset:0;width:100%;height:100%;z-index:1;overflow:hidden}
+.aquarium-swimmer{animation:ornamental-swim 18s linear infinite}
+.ornamental-fish{transform:scaleX(var(--swim-facing));animation:ornamental-turn 18s linear infinite;transform-box:view-box;transform-origin:0 0}
+.ornamental-tail{animation:ornamental-tail .9s ease-in-out infinite;transform-box:view-box;transform-origin:0 0}
+.ornamental-fin{animation:ornamental-fin 1.1s ease-in-out infinite;transform-box:view-box;transform-origin:1px 1px}
+@keyframes ornamental-swim{
+0%,100%{transform:translate(calc(var(--swim-span)*var(--swim-facing)*-1),0);animation-timing-function:ease-in}
+19%{transform:translate(calc(var(--swim-span)*var(--swim-facing)*-.34),calc(var(--swim-drift)*-.8))}
+36%{transform:translate(calc(var(--swim-span)*var(--swim-facing)*.66),calc(var(--swim-drift)*-1));animation-timing-function:ease-out}
+48%,52%{transform:translate(calc(var(--swim-span)*var(--swim-facing)),calc(var(--swim-drift)*-.25));animation-timing-function:ease-in}
+69%{transform:translate(calc(var(--swim-span)*var(--swim-facing)*.3),calc(var(--swim-drift)*.8))}
+86%{transform:translate(calc(var(--swim-span)*var(--swim-facing)*-.7),calc(var(--swim-drift)*.5));animation-timing-function:ease-out}
+98%{transform:translate(calc(var(--swim-span)*var(--swim-facing)*-1),0)}}
+@keyframes ornamental-turn{
+0%,45%{transform:scaleX(var(--swim-facing)) rotate(var(--fish-tilt))}
+48%{transform:scaleX(calc(var(--swim-facing)*.18)) rotate(var(--fish-lean))}
+52%,95%{transform:scaleX(calc(var(--swim-facing)*-1)) rotate(var(--fish-tilt))}
+98%{transform:scaleX(calc(var(--swim-facing)*-.18)) rotate(var(--fish-lean))}
+100%{transform:scaleX(var(--swim-facing)) rotate(var(--fish-tilt))}}
+@keyframes ornamental-tail{0%,100%{transform:scaleX(1) scaleY(.72) rotate(-5deg)}50%{transform:scaleX(.83) scaleY(1) rotate(7deg)}}
+@keyframes ornamental-fin{0%,100%{transform:rotate(-9deg) scaleY(.75)}50%{transform:rotate(12deg) scaleY(1)}}
+.theatre-3 .paper-hills{display:none}.detail-bamboo{filter:drop-shadow(2px 4px 2px #59765f30)}
+.theatre-0 .paper-dining-table{left:296px;top:287px;width:220px;height:115px}
+.theatre-0 .paper-dining-table:after{top:115px;height:22px;box-shadow:178px 0 #93714e,-2px -6px #93714e}
+.theatre-0 .paper-hotpot{left:74px;top:43px;width:67px;height:29px}
+.theatre-0 .diner-boy{left:171px}.theatre-0 .booth-left{left:156px}
+.theatre-0 .diner-girl{left:440px}.theatre-0 .booth-right{left:501px}
+.theatre-0 .paper-dish{display:none}.theatre-0 .paper-chopsticks{left:149px;top:49px;height:42px}
+.hotpot-food-plate{filter:drop-shadow(1px 2px 1px #78523344)}
+.theatre-0 .detail-front .detail-card:nth-child(3){transform:translate(313px,313px) scale(.65)}
+.theatre-0 .detail-front .detail-card:nth-child(4){transform:translate(461px,347px) scale(.7)}
+.theatre-5{background:radial-gradient(ellipse at 36% 47%,#172b2c 0,#090e15 46%,#05080d 85%)}
+.theatre-5 .paper-night-wall{background:#0d151c;border-color:#202b32;box-shadow:5px 4px #070d13;filter:none}
+.theatre-5 .paper-night-wall>span{color:#728a88}
+.theatre-5 .paper-platform{background:repeating-linear-gradient(-2deg,#19282c 0 13px,#162329 13px 15px);box-shadow:0 6px #101b23,0 9px #243238,0 12px #0d161e,5px 24px 18px #03080c88}
+.theatre-5 .paper-ground-lines{opacity:.08}
+.theatre-5 .paper-tank-stack{filter:drop-shadow(0 0 18px #c1cf8c2b)}
+.theatre-5 .paper-tank{border-color:#4c5750;background:linear-gradient(#bdc592 0%,#8b9961 16%,#697b45 55%,#485a32 94%,#74963e);box-shadow:inset 0 3px #d5d9b4,0 0 25px #c0ce8c2b}
+.paper-tank-lights{position:absolute;left:0;top:-11px;width:100%;height:12px;z-index:3;display:flex;justify-content:space-around;pointer-events:none}
+.paper-tank-lights:nth-of-type(4){top:90px}
+.paper-tank-lights>i{position:relative;width:31px;height:14px;background:radial-gradient(ellipse,#ecebd5 0 44%,#bac2a4 49% 62%,#414940 67%);border:2px solid #718b78;border-radius:50%;box-shadow:0 2px 0 #253c34,0 6px 12px #e0e3b977}
+.paper-tank-lights>i:before{content:'';position:absolute;left:13px;top:-9px;width:4px;height:9px;background:#486355;border-radius:2px}
+.paper-tank-lights>i:after{content:'';position:absolute;left:-28px;top:10px;width:84px;height:72px;background:linear-gradient(#e2e2b444,#c4cf9916 65%,transparent);clip-path:polygon(35% 0,65% 0,100% 100%,0 100%);pointer-events:none}
+.theatre-5 .detail-card{filter:brightness(.55) drop-shadow(2px 3px 2px #040c1480)}
+.detail-vacuum-motion{animation:robot-sweep 18s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
+.robot-dust{animation:robot-dust 2.2s ease-in-out infinite}
+@keyframes robot-sweep{from{transform:translate(-38px,0)}to{transform:translate(78px,5px)}}
+@keyframes robot-dust{0%,100%{opacity:.15}50%{opacity:.65}}
+.theatre-5 .paper-low-stool{filter:brightness(.65)}
+.theatre-5 .tank-boy,.theatre-5 .tank-girl,.theatre-5 .paper-hug{filter:brightness(.69) drop-shadow(-2px 0 2px #a5d3bd33) drop-shadow(4px 7px 3px #030a1466)}
+.theatre-5 .paper-waterlight{left:185px;width:370px;opacity:.8;background:radial-gradient(ellipse at 28% 25%,#c5d18b3b,transparent 72%)}
+.paper-theatre .paper-rod,.paper-theatre .paper-line,.paper-theatre .paper-float{transition-duration:.65s}
+.checking-catch .paper-rod{transform:rotate(-65deg)}
+.checking-catch .paper-line{height:122px;transform:translate(-35px,-22px)}
+.checking-catch .paper-float{transform:translate(-35px,-67px)}
+.checking-catch .paper-ripple{opacity:.25}
+.checking-catch .paper-fisher{transform-origin:74% 58%;transform:rotate(-.5deg)}
+.paper-folding .paper-scene-details{visibility:hidden}
+@media(prefers-reduced-motion:reduce){.paper-theatre .paper-rod,.paper-theatre .paper-line,.paper-theatre .paper-float{transition:none}.detail-vacuum-motion,.robot-dust,.aquarium-swimmer,.ornamental-fish,.ornamental-tail,.ornamental-fin{animation:none}}
+.baheli-brand-sign{position:relative;margin:43px auto 0;width:108px;height:34px;padding:0;background:none;border:0;box-shadow:none}
+.baheli-brand-sign img{display:block;width:100%;height:100%;object-fit:contain;opacity:.88}
+.songl-dmi:before{display:none}
+.songl-dmi .songl-body{position:absolute;inset:0;width:245px;height:114px;overflow:visible}
+.songl-dmi .paper-car-glass{left:117px;top:9px;width:65px;height:37px;background:none;border:0;clip-path:polygon(0 0,85% 0,100% 100%,0 100%);overflow:hidden}
+.songl-dmi .paper-car-glass img{top:-4px;right:8px;width:42px;height:42px}
+.songl-dmi .paper-car-glass:before{display:none}.songl-dmi .paper-car-glass:after{display:none}
+.theatre-3 .paper-parked .paper-car{transform:scale(.98)}
+.theatre-4 .cook-girl{left:225px;top:141px}
+.theatre-4 .cook-boy{left:424px;top:133px}
+.paper-hook-rig{position:absolute;left:551px;top:307px;width:18px;height:29px;z-index:8;transition:transform .65s}
+.paper-hook-rig svg{width:100%;height:100%}
+.line-cast .paper-hook-rig{transform:translate(40px,43px)}
+.checking-catch .paper-hook-rig{transform:translate(-35px,-67px)}
+@media(prefers-reduced-motion:reduce){.paper-hook-rig{transition:none}}
+.paper-theatre .paper-line>.paper-float{left:-3px;top:calc(100% - 2px);transform:none;transition:none}
+.paper-theatre .paper-line>.paper-hook-rig{left:-5px;top:calc(100% + 15px);transform:none;transition:none}
+.theatre-3 .paper-bucket{left:466px;top:337px;width:73px;height:66px;background:none;border:0;border-radius:0;box-shadow:none}.theatre-3 .paper-bucket:before{display:none}.paper-bucket>svg{display:block;width:100%;height:100%}.theatre-3 .paper-bucket>b{top:45px;left:20px;font-size:9px;color:#e0e9d5}
+.theatre-5 .paper-tank-stack{width:246px;top:142px}.theatre-5 .paper-tank{height:74px}.theatre-5 .paper-tank-shelf{top:76px;width:260px}.theatre-5 .paper-tank-lights:nth-of-type(4){top:73px}
+.theatre-5 .tank-boy{left:260px}.theatre-5 .paper-low-stool{left:344px}.theatre-5 .paper-hug{left:260px}.theatre-5.aquarium-hugged .tank-girl{left:386px}
+.birthday-letters{position:relative;padding:15px 17px 18px;isolation:isolate}
+.birthday-letters:before,.birthday-letters:after{position:absolute;pointer-events:none;font-style:normal;font-size:24px;color:#bc8d4d;text-shadow:1px 2px #e0ccab;animation:birthday-twinkle 2.8s ease-in-out infinite}
+.birthday-letters:before{content:'✦';left:-3px;top:4px;transform:rotate(-14deg)}.birthday-letters:after{content:'✧';right:-4px;bottom:8px;animation-delay:1.4s}
+.birthday-letters .birthday-word{position:relative;z-index:1}
+.birthday-letters .word-happy:before,.birthday-letters .word-happy:after{content:'';position:absolute;width:23px;height:11px;border-top:3px solid #a6b3a0;border-bottom:3px solid #cc9688;top:17px;transform:rotate(-34deg);left:-36px}.birthday-letters .word-happy:after{left:auto;right:-36px;transform:rotate(34deg)}
+.birthday-letters .birthday-word b{animation:birthday-letter-sway 3.6s ease-in-out infinite;transform-origin:50% 90%;text-shadow:0 1px #fff3d6,1px 2px #d6bb96,2px 4px #9a73513b}
+.birthday-letters .birthday-word b:nth-child(2n){animation-delay:.3s}.birthday-letters .birthday-word b:nth-child(3n){animation-delay:.6s}
+@keyframes birthday-letter-sway{0%,100%{transform:translateY(0) rotate(-3deg)}40%{transform:translateY(-4px) rotate(2deg)}70%{transform:translateY(-1px) rotate(-1deg)}}
+@keyframes birthday-twinkle{0%,100%{opacity:.65;transform:rotate(-12deg) translateY(0)}50%{opacity:1;transform:rotate(9deg) translateY(-4px)}}
+@media(max-width:700px){.birthday-letters{padding:12px 12px 15px}.birthday-letters:before,.birthday-letters:after{font-size:19px}.birthday-letters .word-happy:before,.birthday-letters .word-happy:after{width:17px;left:-27px}.birthday-letters .word-happy:after{left:auto;right:-27px}}
+@media(prefers-reduced-motion:reduce){.birthday-letters .birthday-word b,.birthday-letters:before,.birthday-letters:after{animation:none}}
+.paper-gas-stove{position:absolute;left:8px;top:-33px;width:220px;height:55px}.paper-counter .paper-pan{z-index:1}
+.paper-theatre .paper-counter .paper-pan{left:24px;top:-55px;width:140px;height:68px;background:none;border:0;border-radius:0;box-shadow:none}.paper-counter .paper-pan:after{display:none}.paper-pan>svg{display:block;width:100%;height:100%}.paper-counter .paper-pan i{bottom:54px;left:25px}
+.theatre-3 .paper-rod{height:2.5px;clip-path:polygon(0 0,100% 38%,100% 62%,0 100%);background:linear-gradient(90deg,#534e3b 0 17%,#8c7954 18% 39%,#64725c 40% 73%,#596855 74%)}
+.theatre-4 .paper-counter{width:540px}.theatre-4 .paper-meal{right:104px}.paper-kitchen-sink{position:absolute;left:450px;top:-45px;width:100px;height:90px;z-index:2}
+.creek-current{position:absolute;inset:0;width:100%;height:100%;border-radius:inherit;overflow:hidden;pointer-events:none}
+.creek-flow-ribbon{stroke-dasharray:28 36 9 47;animation:creek-current-flow var(--flow-speed) linear infinite;animation-delay:var(--flow-delay);opacity:.76}
+.creek-flow-foam{animation:creek-foam-drift var(--foam-speed) linear infinite;animation-delay:var(--foam-delay)}
+.creek-eddy{stroke-dasharray:10 9;animation:creek-eddy-flow 1.1s linear infinite;opacity:.7}
+@keyframes creek-current-flow{to{stroke-dashoffset:-120}}
+@keyframes creek-foam-drift{0%{transform:translate(42px,-7px);opacity:0}15%{opacity:.9}85%{opacity:.9}100%{transform:translate(-65px,13px);opacity:0}}
+@keyframes creek-eddy-flow{to{stroke-dashoffset:-38}}
+@media(prefers-reduced-motion:reduce){.creek-flow-ribbon,.creek-flow-foam,.creek-eddy{animation:none}}
+.theatre-5 .paper-tank-stack{left:267px}.theatre-5 .tank-boy{left:320px}.theatre-5 .paper-low-stool{left:404px}.theatre-5 .paper-hug{left:320px}.theatre-5 .tank-girl{left:582px}.theatre-5.aquarium-hugged .tank-girl{left:446px}.theatre-5 .paper-waterlight{left:245px}.theatre-0 .paper-dining-table{background:radial-gradient(ellipse at 50% 30%,#f5ddb1 0,#dfbc8e 65%,#c29b6b)}
+
+
+
+
+
+
+
+
+
+
+

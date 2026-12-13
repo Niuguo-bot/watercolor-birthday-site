@@ -1,0 +1,10 @@
+.tree-paper-couple{perspective:700px;overflow:visible}
+.tree-paper-couple .doll-motion-trigger{display:block;position:relative;flex:none;width:auto;min-width:0;margin:0;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;pointer-events:auto;cursor:pointer;transform-origin:50% 100%;touch-action:manipulation;line-height:0}
+.tree-paper-couple .doll-motion-trigger:first-child{height:100%}
+.tree-paper-couple .doll-motion-trigger:nth-child(2){height:86%}
+.tree-paper-couple .doll-motion-trigger img{height:100%;width:auto;pointer-events:none;transform:none;animation:none}
+.tree-paper-couple .doll-motion-trigger:focus-visible{outline:1px dashed #b99183;outline-offset:5px}
+.doll-paper-particles{position:absolute;inset:0;pointer-events:none;overflow:visible}
+.doll-paper-particles svg{position:absolute;left:50%;top:35%;width:9px;height:9px;overflow:visible;opacity:0;filter:drop-shadow(.5px 1px .5px #9d756d25)}
+
+@media(hover:hover) and (pointer:fine){.tree-paper-couple .doll-motion-trigger:hover{filter:brightness(1.025)}}

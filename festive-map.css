@@ -1,0 +1,57 @@
+.story-map{background-color:#fff6e5;background-image:url('assets/paper-fiber.png'),radial-gradient(ellipse at 45% 30%,#fffdf2e8,transparent 80%);background-blend-mode:soft-light,normal}
+.wc-tree-foliage{opacity:1}
+.wc-tree-rich-bauble{opacity:.75}
+.story-route .route-base{stroke:#cda87d;stroke-width:2.2;opacity:.75}
+.route-bulb-tail{fill:var(--bulb-color);opacity:.14;filter:blur(5px);transform:scale(1.7,.55);transform-origin:center}
+.route-bulb-halo{fill:#ffe7ad;opacity:.55;filter:blur(4px)}
+.route-bulb-core{fill:#fff9dc;filter:drop-shadow(0 0 4px #f0cf84);opacity:1}
+#story-nodes .node-art.christmas-keepsake{width:var(--badge-size);height:calc(var(--badge-size)*1.2);border-radius:0;background:none;filter:drop-shadow(0 1px 0 #fff7e5) drop-shadow(0 3px 2px #91765224)}
+#story-nodes .node-art.christmas-keepsake svg{overflow:visible}
+#story-nodes .node-number,#story-nodes .story-node strong{display:none!important}
+#story-nodes>.story-node{top:calc(var(--map-y)*1% - var(--badge-size)*.6)!important;min-height:44px;isolation:isolate}
+#story-nodes>.story-node::after{content:'';position:absolute;inset:0;pointer-events:none;border-radius:50%;opacity:0}
+#story-nodes>.story-node:hover::after,#story-nodes>.story-node:focus-visible::after{opacity:1;background:radial-gradient(ellipse,#fff2c34d,transparent 68%);z-index:-1}
+#story-nodes>.story-node.visited .node-art::after{content:'✓';position:absolute;bottom:1px;right:4px;font:12px Georgia;background:#fff7e8;border:1px solid #c9b48f;border-radius:50%;width:19px;height:19px;color:#a7866e;display:grid;place-items:center}
+.collection-chips span:not(.collected){font:20px Georgia;color:#bb9c78;min-height:37px;display:grid;place-items:center}
+#map-traveler.reference-traveler{width:46px;height:59px}
+@media(max-width:700px){#story-nodes>.story-node{top:calc(var(--map-y)*1% - var(--badge-size)*.6)!important}}
+
+/* Canvas rendering copied from the supplied particle tree. */
+.story-map.particle-tree-map{height:900px;min-height:900px!important;background-color:#fff6e5;background-image:url('assets/paper-fiber.png'),radial-gradient(ellipse at 45% 30%,#fffdf2e8,transparent 80%);background-blend-mode:soft-light,normal;isolation:isolate;overflow:hidden}
+.particle-christmas-tree{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none;z-index:0}
+.particle-tree-map .story-route,.particle-tree-map>.tape{display:none!important}
+.particle-tree-map #story-nodes{position:absolute;inset:0;z-index:2;pointer-events:none}
+.particle-tree-map #story-nodes>.story-node{pointer-events:auto;left:var(--particle-x)!important;top:var(--particle-y)!important;transform:translate(-50%,-50%);width:76px;--badge-size:58px}
+.particle-tree-map #story-nodes>.story-node:nth-child(n){--badge-size:58px}
+.particle-tree-map #story-nodes .node-art{filter:drop-shadow(0 1px 0 #fff7e5) drop-shadow(0 2px 4px #997a9c33);margin:0 auto}
+.particle-tree-map #map-traveler{z-index:3;top:89%!important}
+.particle-tree-map .map-label{z-index:2;color:#967f67;bottom:13px;font-size:10px}
+@media(max-width:700px){.story-map.particle-tree-map{height:620px;min-height:620px!important}.particle-tree-map #story-nodes>.story-node{width:58px}.particle-tree-map #story-nodes>.story-node:nth-child(n){--badge-size:42px}.particle-tree-map #map-traveler{top:84%!important}.particle-tree-map .map-label{font-size:9px;letter-spacing:.5px}}
+
+/* Story ornaments follow the tree's playback clock, including pauses. */
+.particle-tree-map #story-nodes>.story-node{opacity:var(--tree-ornament-opacity,0)}
+.particle-tree-map #story-nodes>.story-node[inert]{pointer-events:none}
+
+/* Original hand-painted paper illustrations, preserving pigment and clean transparent edges. */
+#story-nodes .reference-paper-ornament{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none}
+
+/* Quiet reference cutouts: no animation loop, hit area, tooltip or keyboard stop. */
+.tree-paper-details{position:absolute;inset:0;z-index:1;pointer-events:none!important}
+.tree-paper-details img{position:absolute;height:auto;max-width:none;transform:translate(-50%,-50%) rotate(var(--detail-angle));opacity:0;pointer-events:none!important;user-select:none;filter:drop-shadow(.5px 1px .7px #927e6530)}
+
+/* Collection icons only: preserve existing slot dimensions and collected labels. */
+.collection-chips span:has(>.collection-ornament-icon){position:relative}
+.collection-chips .collection-ornament-icon{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:42px;height:42px;max-width:55%;max-height:80%;object-fit:contain;pointer-events:none;filter:drop-shadow(0 1px 1px #a38a6520)}
+
+/* Requested map figure removal and label containment. */
+#map-traveler{display:none!important}
+.film-canister span{text-align:center;width:100%;box-sizing:border-box;letter-spacing:0;font-size:10px;line-height:1.25}
+.film-canister span b{display:block;font-size:14px;line-height:1.3;letter-spacing:0;white-space:nowrap}
+
+/* Supplied paper dolls share a ground line; the girl's full height is 86% of his. */
+.tree-paper-couple{position:absolute;z-index:3;left:50%;bottom:35px;transform:translateX(-50%);display:flex;align-items:flex-end;justify-content:center;gap:2px;height:156px;pointer-events:none;user-select:none}
+.tree-paper-couple img{display:block;width:auto;max-width:none;object-fit:contain;filter:drop-shadow(1px 2px 1px #8f79652b)}
+.tree-paper-couple .tree-paper-boy{height:100%}
+.tree-paper-couple .tree-paper-girl{height:86%}
+@media(max-width:700px){.tree-paper-couple{height:120px;bottom:29px;gap:1px}}
+

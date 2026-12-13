@@ -1,0 +1,37 @@
+#story-dialog.watercolor-room-dialog #story-scene{height:auto;min-height:0;width:100%;max-width:410px;aspect-ratio:1330/1773;margin:14px auto 18px;background:none;overflow:visible;perspective:1200px}
+.wc-room-stage{position:relative;width:100%;height:100%;aspect-ratio:1330/1773;isolation:isolate;overflow:hidden;background:#f4e9d5;box-shadow:0 5px 18px #6b50342b;transform-origin:8% 50%;animation:wc-room-unfold .9s both}
+.wc-room-camera{position:absolute;inset:0}
+.wc-room-camera img{display:block;pointer-events:none;user-select:none;object-fit:contain}
+.wc-room-empty,.wc-room-desk,.wc-room-seated,.wc-room-final,.wc-room-desk>img{position:absolute;inset:0;width:100%;height:100%}
+.wc-room-desk{visibility:hidden;transform-origin:50% 82%}
+.has-desk .wc-room-desk{visibility:visible;animation:wc-room-prop .65s both}
+.wc-room-monitor,.wc-room-monitor>img{position:absolute;inset:0;width:100%;height:100%}
+.wc-room-monitor{visibility:hidden}
+.has-monitor .wc-room-monitor{visibility:visible;animation:wc-room-prop .35s both}
+.wc-room-screen-cover{position:absolute;left:34.7%;top:34%;width:31.4%;height:15.6%;border-radius:3px;background:#08090a;box-shadow:inset 0 0 0 2px #84745e;transition:opacity .45s}
+.has-monitor .wc-room-screen-cover{animation:wc-room-power-on .45s .35s both}
+.wc-room-screen-light,.wc-room-playing-glow{position:absolute;left:35.6%;top:35%;width:29%;height:13.4%;background:#ffe8b7;opacity:0;pointer-events:none;mix-blend-mode:soft-light}
+.has-monitor .wc-room-screen-light{animation:wc-room-screen 6s ease-in-out infinite}
+.wc-room-standing img{position:absolute;object-fit:contain;object-position:center bottom;bottom:8%;height:55%;width:43%;transform-origin:50% 100%}
+.wc-standing-boy{left:7%}.wc-room-standing .wc-standing-girl{left:48%;height:47.3%;width:40%;bottom:8%}
+.wc-room-standing{position:absolute;inset:0}
+.wc-room-chairs{visibility:hidden}.has-chair .wc-room-chairs{visibility:visible}
+.wc-empty-chair{position:absolute;width:34%;height:39%;bottom:7%;object-fit:contain;transform-origin:50% 95%}
+.has-chair .wc-empty-chair{animation:wc-room-chair .4s both}
+.wc-chair-boy{left:9%}.wc-chair-girl{left:49%;animation-delay:.09s}
+.wc-room-seated{opacity:0}.wc-room-seated img{position:absolute;inset:0;width:100%;height:100%}
+.wc-room-final{opacity:0}.room-settled .wc-room-playing-glow{animation:wc-room-screen 6s ease-in-out infinite}
+.has-chair .wc-room-standing,.has-chair .wc-room-seated,.has-chair .wc-room-final{will-change:transform,opacity}
+.room-settled .wc-room-standing,.room-settled .wc-room-seated,.room-settled .wc-room-final{will-change:auto}
+.wc-room-target{position:absolute;z-index:5;border:0;pointer-events:none;background:none}
+.wc-room-target[data-room-target=desk]{left:9%;top:18%;width:61%;height:43%}.wc-room-target[data-room-target=monitor]{left:35%;top:34%;width:31%;height:16%}.wc-room-target[data-room-target=chair]{left:12%;top:58%;width:69%;height:35%}
+.watercolor-room-dialog .paper-party-layer{display:none!important}.watercolor-room-dialog #story-copy{text-align:center;font-size:12px;line-height:1.8}.watercolor-room-dialog #story-line{min-height:0}
+.watercolor-room-thumb{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 68%}
+.story-frozen .wc-room-stage,.story-frozen .wc-room-stage *,body.motion-paused .wc-room-stage,body.motion-paused .wc-room-stage *{animation-play-state:paused!important;transition:none!important}
+@keyframes wc-room-unfold{0%{transform:rotateY(-72deg)}60%{transform:rotateY(3deg)}100%{transform:rotateY(0)}}
+@keyframes wc-room-prop{from{opacity:0}to{opacity:1}}
+@keyframes wc-room-power-on{from{opacity:1}to{opacity:0}}
+@keyframes wc-room-chair{from{transform:translateY(15px) rotate(-2deg)}to{transform:none}}
+@keyframes wc-room-screen{0%,100%{opacity:.015}45%{opacity:.09}65%{opacity:.035}}
+@media(max-width:600px){#story-dialog.watercolor-room-dialog #story-scene{max-width:330px}.watercolor-room-dialog .story-paper{padding-left:16px;padding-right:16px}}
+@media(prefers-reduced-motion:reduce){.wc-room-stage,.wc-room-stage *{animation:none!important;transition:none!important}}

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>真实按钮质感对照预览</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eee9dc;color:#4d514b;font-family:Georgia,"Times New Roman",serif}.bar{position:sticky;top:0;z-index:5;padding:15px 20px;background:#eee9dcee;border-bottom:1px solid #c9bfae;backdrop-filter:blur(4px)}.bar strong{font-size:18px}.bar span{display:block;margin-top:5px;font:11px/1.6 Arial,sans-serif;color:#817a6c}.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;padding:18px;max-width:1500px;margin:auto}.panel{min-width:0;background:#f7f1e5;padding:12px;box-shadow:0 4px 10px #5d57451c}.panel h2{margin:0 0 8px;padding-left:3px;font-size:17px;font-weight:600}.panel p{margin:0 0 10px;font:11px/1.6 Arial,sans-serif;color:#817a6c}.frame{width:100%;height:760px;border:1px solid #c8bda9;background:#eee9dc;display:block}@media(max-width:900px){.grid{grid-template-columns:1fr}.frame{height:680px}}
+</style>
+</head>
+<body>
+<header class="bar"><strong>真实网页按钮 · 质感对照</strong><span>左侧完全原始；右侧使用同一网页、同一按钮，只增加极低透明度纸张纤维层。原始网页不会被修改。</span></header>
+<main class="grid"><section class="panel"><h2>原始按钮</h2><p>来自副本网页的真实页面，不加任何新层。</p><iframe class="frame" src="index.html#film" title="原始按钮页面"></iframe></section><section class="panel"><h2>只加纸张质感</h2><p>同一页面与同一按钮，仅增加纸张纤维纹理覆盖。</p><iframe class="frame textured" src="index.html#film" title="增加纸张质感的按钮页面"></iframe></section></main>
+<script>
+const textureCss = `
+.texture-only-layer{position:absolute;inset:0;pointer-events:none;z-index:10;opacity:.14;background-image:url('assets/paper-fiber.png');background-size:180px 180px;background-blend-mode:multiply;mix-blend-mode:multiply;border-radius:inherit}
+.texture-only-layer::after{content:'';position:absolute;inset:1px;border:1px solid rgba(120,104,82,.12);border-radius:inherit}
+`;
+function addTexture(frame){
+  const doc=frame.contentDocument;
+  if(!doc||doc.getElementById('texture-only-style'))return;
+  const style=doc.createElement('style');style.id='texture-only-style';style.textContent=textureCss;doc.head.append(style);
+  const apply=()=>{doc.querySelectorAll('.button').forEach(button=>{if(button.matches('#motion,#music,#reset,.text-button,.quiet'))return;if(button.querySelector('.texture-only-layer'))return;if(getComputedStyle(button).position==='static')button.style.position='relative';const layer=doc.createElement('span');layer.className='texture-only-layer';layer.setAttribute('aria-hidden','true');button.append(layer)})};
+  apply();new MutationObserver(apply).observe(doc.body,{childList:true,subtree:true});
+}
+document.querySelector('.textured').addEventListener('load',e=>addTexture(e.target));
+</script>
+</body>
+</html>

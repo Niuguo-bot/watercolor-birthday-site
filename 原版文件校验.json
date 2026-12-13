@@ -1,0 +1,314 @@
+[
+  {
+    "file": "app.js",
+    "sha256": "4e17835fd2869966ca82c3514067983c24e674ae3bb2cfe33cb588b81d0009c5"
+  },
+  {
+    "file": "assets\\0022399e091ed0de.m4a",
+    "sha256": "0022399e091ed0defb3f4f38b7259c33bd4cd02319fa92d55187cb581f7f6891"
+  },
+  {
+    "file": "assets\\389ba96b2b3ec9a7.webp",
+    "sha256": "389ba96b2b3ec9a7c3e4bb5844d9cf482ad05c29abe60794a9b6f4873d5a9ee0"
+  },
+  {
+    "file": "assets\\8583a41abcaa8e17.webp",
+    "sha256": "8583a41abcaa8e17b82441227a7560503e52bb91cd07dc0d9c77e32f0f889558"
+  },
+  {
+    "file": "assets\\a2747ffa620dc344.webp",
+    "sha256": "a2747ffa620dc3447d90ee82055cf0809900eba7e56df17f1dc55a6b69cbb8d3"
+  },
+  {
+    "file": "assets\\ambience-aquarium.mp3",
+    "sha256": "80637d9a58d04c20da89228c23e09477b6c7612bd8841d015bc0c84ac88fe25c"
+  },
+  {
+    "file": "assets\\ambience-car-horn.mp3",
+    "sha256": "2df734a5adfe212d4bd4244e5dfcfda5f44325060a2600469c75d1492e9eb80a"
+  },
+  {
+    "file": "assets\\ambience-cooking.mp3",
+    "sha256": "a749387f950b4cdf00b6c9a2cee6681194092236ab027a495503f0f1c71dfe64"
+  },
+  {
+    "file": "assets\\ambience-creek.mp3",
+    "sha256": "dc1fdb6129663fdb3f669609e189ac886cbd790202dcaa6039682c6800fd3a71"
+  },
+  {
+    "file": "assets\\ambience-drama.mp3",
+    "sha256": "dcac274f3adfba8d581423ebb716db566519d90837d324c1b42ed3f5b0932179"
+  },
+  {
+    "file": "assets\\ambience-fishing.mp3",
+    "sha256": "cd06a5b9d3f7394f59cb81bb94602f89c61144a7f48a4998520ed8614d036436"
+  },
+  {
+    "file": "assets\\ambience-hotpot.mp3",
+    "sha256": "3401134e1dbf7c14f89ea578c68dc710f3c6ff1af0149455ac50a710759d4739"
+  },
+  {
+    "file": "assets\\ambience-restaurant.mp3",
+    "sha256": "c158ed1dad3eb4978ab3dd9c17fa41a70f3fa8a87dcf543a2bc6553191392a94"
+  },
+  {
+    "file": "assets\\b26fbb2852899291.webp",
+    "sha256": "b26fbb2852899291c14264931b5f6cb4c44cb5871ec443c6546a734a6fa68c79"
+  },
+  {
+    "file": "assets\\baheli-sign.png",
+    "sha256": "eed96676741e660fea50d7604123e6f7cce6d5a8b02ce8382d77f817d9c935a8"
+  },
+  {
+    "file": "assets\\bcc10fe475ab91f0.webp",
+    "sha256": "bcc10fe475ab91f09b504657a66231104f29bd85e0f5a539cd5f1625d1733aad"
+  },
+  {
+    "file": "assets\\bubu-couple.webp",
+    "sha256": "96e1e54889c6731221139bd868b082cf352c8c87f8bcda561512ea13cc346621"
+  },
+  {
+    "file": "assets\\bubu-crown.webp",
+    "sha256": "4a3e99c6de5db0f9822c4a989116219cd17a880dd1afa5a70c841dece334b55b"
+  },
+  {
+    "file": "assets\\dami-birthday-portrait.webp",
+    "sha256": "ed1182431cc457a9ea7ba4e1aaf18cb7827539b3984895460cc7a65789e8554d"
+  },
+  {
+    "file": "assets\\fb3c538049310cdf.webp",
+    "sha256": "fb3c538049310cdf40061538abf3eb6f22cb597311b48aa78714e827d25ebe56"
+  },
+  {
+    "file": "assets\\illustrated-boy-birthday.png",
+    "sha256": "b1bb6f2303043a59b0afd2852e53867cc6f096898f855b414c6a181da1dfbd84"
+  },
+  {
+    "file": "assets\\illustrated-boy-birthday.svg",
+    "sha256": "a992c656d006cef607489e8e1e4af0bf0b4897f2e9b939303861dbfbab011080"
+  },
+  {
+    "file": "assets\\illustrated-boy-portrait.png",
+    "sha256": "792bfce8b024cb662ee1af84dec7f777c4edae163fe50bdc36b1ff65c8b6f78e"
+  },
+  {
+    "file": "assets\\illustrated-boy-portrait.svg",
+    "sha256": "49836024e3f229f609cd2b732bff3d2e376d1729fb03026a892d49aca2c7ab51"
+  },
+  {
+    "file": "assets\\illustrated-girl-portrait.png",
+    "sha256": "5822d428b0e8675306d751a880d860ca77344e2cc04546e923811bb01ada3c7d"
+  },
+  {
+    "file": "assets\\illustrated-girl-portrait.svg",
+    "sha256": "04aae5252301aae75c5cad55adf240a2b8616e3d7bcdad163a7f4a6b075bfc99"
+  },
+  {
+    "file": "assets\\jiajing-reference.png",
+    "sha256": "d983cad3a908c5cd3c08b93480d3172bebac7989b8cd7bcc154d5c0e6707521f"
+  },
+  {
+    "file": "assets\\paper-back-hug.png",
+    "sha256": "25d8a688f05896c637c73e430ae0d17f04f831a4c3d75f7e3d410c9f482fbb26"
+  },
+  {
+    "file": "assets\\paper-back-hug.svg",
+    "sha256": "9268e3912c562f47ee3d6da32f3234bd9a4edfa98a362a757c1a668387aa7f8a"
+  },
+  {
+    "file": "assets\\paper-boy-birthday.png",
+    "sha256": "f74a040da610c6abb9116c81546c0b68ecc4558fa2f2db453fddd1f94dd5e843"
+  },
+  {
+    "file": "assets\\paper-boy-birthday.svg",
+    "sha256": "6e39ea4ffdd0d190f420d1431a7fa560fd9f4d327bd5ad80c74b9fd69c5ce42d"
+  },
+  {
+    "file": "assets\\paper-boy-cook.png",
+    "sha256": "e71225f1708e0b204ca0de0c130b70cf2dae48d901253f3301763c3bfb01226e"
+  },
+  {
+    "file": "assets\\paper-boy-cook.svg",
+    "sha256": "0fec9275abc748be4aaad4905f72325abe56cd23e4bed830dc1fba6d1ad1c9e6"
+  },
+  {
+    "file": "assets\\paper-boy-fish-right.png",
+    "sha256": "44e59dab4f2ba395ebc1d121622b99191c1168b53875a405688c73e0557072bd"
+  },
+  {
+    "file": "assets\\paper-boy-fish-right.svg",
+    "sha256": "86d3b265783af5e78142a67b60aef1e6a792f8f77db4d1457b67f4c40734cc58"
+  },
+  {
+    "file": "assets\\paper-boy-sit-left.png",
+    "sha256": "181765c9737f0a37269b5d4348ac509caf3627e0a5809baf8787e40c119ca5bd"
+  },
+  {
+    "file": "assets\\paper-boy-sit-left.svg",
+    "sha256": "7ab3dca2d81c65ba972231b5c4f67c5a4346a9b12c47af174cc29e818d9c6545"
+  },
+  {
+    "file": "assets\\paper-boy-sit-right.png",
+    "sha256": "99ce853af2681ff60c49e678f89343c4f2f92c3a0af79340277a6427d9571d9e"
+  },
+  {
+    "file": "assets\\paper-boy-sit-right.svg",
+    "sha256": "d00f1b6bc44de85898ca7b545fec414a475ac57f888acbd6ef87c9ad84a4433a"
+  },
+  {
+    "file": "assets\\paper-boy-sit.png",
+    "sha256": "99ce853af2681ff60c49e678f89343c4f2f92c3a0af79340277a6427d9571d9e"
+  },
+  {
+    "file": "assets\\paper-boy-sit.svg",
+    "sha256": "593e0c9b39c879ff35baaa72690672bc97b2292985b797f340513a8639ab62cb"
+  },
+  {
+    "file": "assets\\paper-boy-stand.png",
+    "sha256": "f74a040da610c6abb9116c81546c0b68ecc4558fa2f2db453fddd1f94dd5e843"
+  },
+  {
+    "file": "assets\\paper-boy-stand.svg",
+    "sha256": "459c8cc8230d827bbe33fda1711634e37ccca94b2ec7f8a16bd64312e3f05354"
+  },
+  {
+    "file": "assets\\paper-boy-talk.png",
+    "sha256": "a0708d20a4a7a15e7328fa93085a802f0a7f71647de0ab8f02bb8ecfc9f32339"
+  },
+  {
+    "file": "assets\\paper-boy-talk.svg",
+    "sha256": "f95bbf2686d52f642830e1bb834fa782e1914c5d99fb99e948dcec440dccfb60"
+  },
+  {
+    "file": "assets\\paper-fiber.png",
+    "sha256": "ca2b0a35ed172f0063f2194195fd04bcef4c7c4008fd0c26712704731cb7ec96"
+  },
+  {
+    "file": "assets\\paper-girl-cook.png",
+    "sha256": "68cbf42a00358aa419255e36101e71040effff6c6572af84655be18f5ce519dd"
+  },
+  {
+    "file": "assets\\paper-girl-cook.svg",
+    "sha256": "e3571fcdbca942fd2700b9ea5b74536cf8ab465bfbadad119260c7acf020e6c9"
+  },
+  {
+    "file": "assets\\paper-girl-sit-left.png",
+    "sha256": "aa4086d4ec734f2b190ae7994ec34a4d0f2957029e425d8c2c949186e3136241"
+  },
+  {
+    "file": "assets\\paper-girl-sit-left.svg",
+    "sha256": "f2798fc1d5c8ef08255dc7f6a7ee26fbf448364ed47976e4d2b607e915f6bb5a"
+  },
+  {
+    "file": "assets\\paper-girl-sit-right.png",
+    "sha256": "e9328939056d4e5eecf88ee5c687b5be737665ac70187d58f61ea1059ffe628f"
+  },
+  {
+    "file": "assets\\paper-girl-sit-right.svg",
+    "sha256": "876db93c24f8cc299467bce360073a8f3f1fee0e2840c709256d00a3463578fc"
+  },
+  {
+    "file": "assets\\paper-girl-sit.png",
+    "sha256": "e9328939056d4e5eecf88ee5c687b5be737665ac70187d58f61ea1059ffe628f"
+  },
+  {
+    "file": "assets\\paper-girl-sit.svg",
+    "sha256": "f294504d129be78a8476296eb4d35619f515fa010f9239fa32f23d9cddd6a674"
+  },
+  {
+    "file": "assets\\paper-girl-stand.png",
+    "sha256": "9a4ca82f4b1116bdfc0d7d077d15357512dec8ec7fc58723d4e7b3f4b2d18bb5"
+  },
+  {
+    "file": "assets\\paper-girl-stand.svg",
+    "sha256": "19ee577d8d9bf3c0b0d364fc96ec1f51ef84dffb66301a4f06c59bcb756aa8fd"
+  },
+  {
+    "file": "assets\\paper-girl-talk.png",
+    "sha256": "d02b854ffc3cc0dd1255256a46c32535aedfc2621461e8c61669a627cab7d058"
+  },
+  {
+    "file": "assets\\paper-girl-talk.svg",
+    "sha256": "ea62816a4a165e22ea5606a7e83169ae7245973da02c0d0557d82bed73750b35"
+  },
+  {
+    "file": "character-art.js",
+    "sha256": "eb519ae9f58498766821ce47bb801cfa30a2d3873643ab89a1e543d1f3d260c3"
+  },
+  {
+    "file": "characters.css",
+    "sha256": "a12a11863fa94425dd6df61a0eaf4265524e41c68d391b0a1a72e778e0a5281e"
+  },
+  {
+    "file": "clay-scenes.css",
+    "sha256": "dbbce115e1a6ab5f3b70e5ae6baa0db02b74fe58b99c8df6edbda03a074c63b7"
+  },
+  {
+    "file": "content.js",
+    "sha256": "8914fcdf27f7b26d2bd49f8b7736c4233f2b4e2ef24c29474cd2c50307050442"
+  },
+  {
+    "file": "finishing-details.css",
+    "sha256": "8479ad897775959d5b75fcafd24e1112c83bbe5886be3dc39f6c08ed94f0238a"
+  },
+  {
+    "file": "finishing-details.js",
+    "sha256": "131c21c621be78ade4d939313d20113014775d48103c25eaaf3606f2190e2ef2"
+  },
+  {
+    "file": "index.html",
+    "sha256": "7e8037028a4f2889724abdde190f406c89cabe99fafe2ad0e25a33040dc861f9"
+  },
+  {
+    "file": "map-stickers.css",
+    "sha256": "488d3a5de0f6edf47a4db4d439f974471044da96ed2ddd757715e6632ebbf912"
+  },
+  {
+    "file": "papercraft.css",
+    "sha256": "a9aaed6c536fd6b1dc8ec10dd2430b3a62c77c9eb9e92455ded66a50422fb248"
+  },
+  {
+    "file": "papercraft.js",
+    "sha256": "749b43728fd99f3fddc2ec819c19503c1fdcf0d20be694a5187f3f9d32fd42dc"
+  },
+  {
+    "file": "sam-scene.js",
+    "sha256": "62aa031fa5c82dc5062d19215c608df0db4a1ebf11370c6c266d366c5ec748f3"
+  },
+  {
+    "file": "scene-audio.js",
+    "sha256": "badced3a8ec9c3b5300c80be2515ee8d48555efeac88f4011d7a601dd7a75965"
+  },
+  {
+    "file": "scene-details.css",
+    "sha256": "5e71b35cd06a0ad5557a274134fa5f3bbabed57f9955c93d1b0379190c3f6a04"
+  },
+  {
+    "file": "scene-details.js",
+    "sha256": "d2a03e59e2562b9a21cc17cfe0cc89408b5c630475ef1f6664516d467b6b8ad2"
+  },
+  {
+    "file": "stories.css",
+    "sha256": "c79d8413b80ff43b98361ec3d40f7b4658e65ba22874ea6cab1b09226b01a2ca"
+  },
+  {
+    "file": "stories.js",
+    "sha256": "825b23cf015f65c2e86178b5c296877458697486e2536bf4e4535604f9ccb802"
+  },
+  {
+    "file": "style.css",
+    "sha256": "eaabbf0756c1056843caad2fac5ba0f7de2148392d90f20fced75e9929b37fa0"
+  },
+  {
+    "file": "video-interactions.js",
+    "sha256": "0dfb52f128ac3ebbeb6a6589f2cf54c6e2a012bc29400bdedcc8d17574aea8c3"
+  },
+  {
+    "file": "video-style.css",
+    "sha256": "f0b594f0a499a96641e3e70392312acbcac1d27248c0c2e4d8fb56b3168e19f0"
+  },
+  {
+    "file": "使用说明.txt",
+    "sha256": "f8e35e3c8a6071cb5250c7d26b690c0316aae1cf58aaefc795cc697798ac2cd3"
+  }
+]

@@ -1,0 +1,25 @@
+{
+  "screen": {
+    "frameBox": {
+      "x": 657.4375,
+      "y": 421.59375,
+      "width": 108.09375,
+      "height": 65.734375
+    },
+    "backgroundBox": {
+      "x": 490,
+      "y": 205.453125,
+      "width": 460,
+      "height": 613.203125
+    }
+  },
+  "desktopFlow": true,
+  "pause": true,
+  "noSceneLabels": true,
+  "ornamentCount": 6,
+  "glowCount": 3,
+  "glowMoves": true,
+  "reducedMotion": true,
+  "localFile": true,
+  "errors": []
+}

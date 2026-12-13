@@ -1,0 +1,155 @@
+{
+  "route-1440": {
+    "path": "M 130.5 93.0 C 230.9 40.4, 269.1 145.6, 369.5 93.0 C 269.1 145.6, 230.9 212.4, 130.5 265.0 C 230.9 212.4, 269.1 317.6, 369.5 265.0 C 269.1 317.6, 230.9 384.4, 130.5 437.0 C 230.9 384.4, 269.1 489.6, 369.5 437.0",
+    "prompt": "0px",
+    "overflow": false
+  },
+  "route-390": {
+    "path": "M 93.0 75.0 C 165.2 37.2, 192.8 112.8, 265.0 75.0 C 192.8 112.8, 165.2 200.2, 93.0 238.0 C 165.2 200.2, 192.8 275.8, 265.0 238.0 C 192.8 275.8, 165.2 363.2, 93.0 401.0 C 165.2 363.2, 192.8 438.8, 265.0 401.0",
+    "prompt": "0px",
+    "overflow": false
+  },
+  "enter": [
+    {
+      "music": 0.989365295987979,
+      "bed": 0.009654935510204084,
+      "environment": 0
+    },
+    {
+      "music": 0.989365295987979,
+      "bed": 0.009654935510204084,
+      "environment": 0
+    },
+    {
+      "music": 0.9554046157673628,
+      "bed": 0.03903513435591846,
+      "environment": 0.025110223392419927
+    },
+    {
+      "music": 0.8599030535878586,
+      "bed": 0.11385718803591856,
+      "environment": 0.1497216288000003
+    },
+    {
+      "music": 0.6855147926522612,
+      "bed": 0.2219232205844899,
+      "environment": 0.384842877089213
+    },
+    {
+      "music": 0.4974572756724267,
+      "bed": 0.27956783020408166,
+      "environment": 0.5704470577259475
+    },
+    {
+      "music": 0.3414681905174153,
+      "bed": 0.28,
+      "environment": 0.6
+    },
+    {
+      "music": 0.26256145173181056,
+      "bed": 0.28,
+      "environment": 0.6
+    }
+  ],
+  "exit": [
+    0.26,
+    0.26,
+    0.28544814585460543,
+    0.40449888164832415,
+    0.5803850550506084,
+    0.7681271721904429,
+    0.9223930821036814
+  ],
+  "effects": [
+    {
+      "types": [
+        "wc-heart",
+        "wc-heart",
+        "wc-heart",
+        "wc-ribbon",
+        "wc-ribbon",
+        "wc-ribbon",
+        "wc-ribbon",
+        "wc-ribbon",
+        "wc-ribbon",
+        "wc-ribbon",
+        "wc-ribbon",
+        "wc-ribbon",
+        "wc-ribbon"
+      ],
+      "inDialog": true,
+      "old": 0
+    },
+    {
+      "types": [
+        "wc-star",
+        "wc-star",
+        "wc-star",
+        "wc-star",
+        "wc-star",
+        "wc-star",
+        "wc-star"
+      ],
+      "inDialog": true,
+      "old": 0
+    },
+    {
+      "types": [
+        "wc-heart",
+        "wc-heart",
+        "wc-heart",
+        "wc-heart",
+        "wc-heart",
+        "wc-heart",
+        "wc-heart"
+      ],
+      "inDialog": true,
+      "old": 0
+    },
+    {
+      "types": [
+        "wc-star",
+        "wc-star",
+        "wc-star",
+        "wc-star",
+        "wc-star",
+        "wc-star",
+        "wc-star"
+      ],
+      "inDialog": true,
+      "old": 0
+    },
+    {
+      "types": [
+        "wc-ribbon",
+        "wc-ribbon",
+        "wc-ribbon",
+        "wc-ribbon",
+        "wc-ribbon",
+        "wc-ribbon",
+        "wc-ribbon",
+        "wc-ribbon",
+        "wc-ribbon",
+        "wc-ribbon"
+      ],
+      "inDialog": true,
+      "old": 0
+    },
+    {
+      "types": [
+        "wc-heart",
+        "wc-heart",
+        "wc-heart",
+        "wc-heart",
+        "wc-heart",
+        "wc-heart",
+        "wc-heart"
+      ],
+      "inDialog": true,
+      "old": 0
+    }
+  ],
+  "iframeEffect": 7,
+  "musicStaysPaused": true,
+  "errors": []
+}

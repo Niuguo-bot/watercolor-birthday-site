@@ -1,0 +1,1 @@
+document.querySelectorAll('.birthday-letters .birthday-word b').forEach(letter=>{const glyph=letter.textContent;letter.dataset.paperLetter=glyph;letter.textContent='';const ink=document.createElement('i');ink.className='pencil-letter-ink';ink.textContent=glyph;letter.append(ink)});

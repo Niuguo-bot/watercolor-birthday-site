@@ -1,0 +1,52 @@
+[
+  {
+    "scene": 0,
+    "copy": "我想挨着你坐，但没敢。",
+    "kickerHidden": true
+  },
+  {
+    "scene": 1,
+    "copy": "每次你开车来接我，我都很期待。",
+    "kickerHidden": false,
+    "hint": "拖动汽车",
+    "hintHidden": false
+  },
+  {
+    "scene": 2,
+    "copy": "一起看《大明王朝1566》。",
+    "kickerHidden": false,
+    "hint": "拖动或点击",
+    "hintHidden": false
+  },
+  {
+    "scene": 3,
+    "copy": "",
+    "kickerHidden": false,
+    "hint": "",
+    "hintHidden": true
+  },
+  {
+    "scene": 4,
+    "copy": "我做饭，你在旁边。",
+    "kickerHidden": false,
+    "hint": "把菜放上桌",
+    "hintHidden": false
+  },
+  {
+    "scene": 5,
+    "copy": "",
+    "kickerHidden": false,
+    "hint": "",
+    "hintHidden": true
+  },
+  {
+    "film": [
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+    ]
+  }
+]

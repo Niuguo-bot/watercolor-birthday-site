@@ -1,0 +1,112 @@
+:root{--wc-ink:#67584c;--wc-paper:#f3e9d8}
+@media (pointer:fine){
+ html,body,body *{cursor:url('assets/girl-rabbit-cursor/cursor-rest.png') 2 2,auto!important}
+ button:hover,button:hover *,a:hover,a:hover *,[role=button]:hover,[role=button]:hover *{cursor:url('assets/girl-rabbit-cursor/cursor-hover.png') 2 2,pointer!important}
+ body:active,body:active *{cursor:url('assets/girl-rabbit-cursor/cursor-press.png') 2 2,auto!important}
+ textarea,[contenteditable=true],input[type=text]{cursor:text!important}
+}
+.story-route{inset:0!important;width:100%!important;height:100%!important;overflow:visible;pointer-events:none}
+.story-route path{fill:none;vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-linejoin:round;transition:stroke .35s ease}
+.story-route .route-base{stroke:#d3b991;stroke-width:3.5;stroke-dasharray:2 9;opacity:.62}
+.story-route .route-progress{stroke:#c58f82;stroke-width:1.5;stroke-dasharray:1 8;opacity:.78;animation:wc-route-flow 7s linear infinite}
+@keyframes wc-route-flow{to{stroke-dashoffset:-72}}
+#story-nodes .story-node small{display:grid;place-items:center;width:24px;height:24px;margin:5px auto 0;border:1px solid #bda58c;border-radius:50%;font-size:0;color:transparent;background:#fff8ea;box-shadow:0 2px 0 #c9ad8d55;transition:transform .25s,background .25s}
+#story-nodes .story-node small:before{content:'↗';font:14px/1 Georgia,serif;color:#91715e;transform:translate(1px,-1px)}
+#story-nodes .story-node:hover small,#story-nodes .story-node:focus-visible small{transform:rotate(8deg) scale(1.12);background:#f8e7cf}
+#story-nodes .story-node:focus-visible{outline:2px solid #c58f82;outline-offset:8px;border-radius:18px}
+.wc-click-effects{position:fixed;inset:0;z-index:10001;pointer-events:none;overflow:hidden}
+.wc-click-effects i{position:absolute;left:0;top:0;display:block;opacity:0;will-change:transform,opacity}
+.wc-click-effects .wc-heart{font:17px/1 Georgia,serif;color:var(--wc-effect,#b87878);text-shadow:0 1px #fff7;animation:wc-heart 950ms cubic-bezier(.2,.8,.25,1) forwards}
+.wc-click-effects .wc-ribbon{width:7px;height:18px;border-radius:3px;background:var(--wc-effect,#c58f82);animation:wc-ribbon 1050ms cubic-bezier(.18,.8,.28,1) forwards}
+.wc-click-effects .wc-star{width:15px;height:15px;background:var(--wc-effect,#c4a66d);clip-path:polygon(50% 0,62% 36%,100% 50%,62% 64%,50% 100%,38% 64%,0 50%,38% 36%);animation:wc-star 900ms cubic-bezier(.2,.85,.3,1) forwards}
+@keyframes wc-heart{0%{transform:translate(0,0) scale(.45) rotate(-8deg);opacity:0}18%{opacity:1}100%{transform:translate(var(--x),var(--y)) scale(1) rotate(var(--r));opacity:0}}
+@keyframes wc-ribbon{0%{transform:translate(0,0) rotate(0) scale(.7);opacity:0}15%{opacity:1}100%{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:0}}
+@keyframes wc-star{0%{transform:translate(0,0) scale(.2) rotate(0);opacity:0}20%{opacity:1}100%{transform:translate(var(--x),var(--y)) scale(.8) rotate(180deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){.story-route .route-progress{animation:none}.wc-click-effects{display:none}}
+
+dialog>.wc-click-effects{position:absolute;min-height:100%;contain:strict}.motion-paused .route-progress{animation-play-state:paused!important}
+
+/* Six stickers placed independently, along a loose handwritten route. */
+.story-map{height:800px;min-height:800px!important;background-color:#f4ead7;background-image:url('assets/paper-fiber.png'),radial-gradient(ellipse at 15% 12%,#fff8e7a0,transparent 70%);background-size:320px 320px,100% 100%}
+#story-nodes{display:block;grid-template-rows:none!important;padding:0!important}
+#story-nodes>.story-node{position:absolute;width:136px;margin:0;left:calc(var(--map-x)*1% - 68px)!important;right:auto!important;top:calc(var(--map-y)*1% - 53px)!important;bottom:auto!important;transform:none;translate:none;--badge-size:106px;--tilt:-5deg}
+#story-nodes>.story-node:nth-child(1){--map-x:23;--map-y:12;--tilt:-7deg;--badge-size:108px}
+#story-nodes>.story-node:nth-child(2){--map-x:74;--map-y:25;--tilt:5deg;--badge-size:102px}
+#story-nodes>.story-node:nth-child(3){--map-x:34;--map-y:41;--tilt:-3deg;--badge-size:112px}
+#story-nodes>.story-node:nth-child(4){--map-x:79;--map-y:58;--tilt:8deg;--badge-size:100px}
+#story-nodes>.story-node:nth-child(5){--map-x:23;--map-y:74;--tilt:-6deg;--badge-size:106px}
+#story-nodes>.story-node:nth-child(6){--map-x:66;--map-y:87;--tilt:4deg;--badge-size:110px}
+#story-nodes .node-art.watercolor-cover{width:var(--badge-size);height:var(--badge-size);margin:0 auto 6px;transform:rotate(var(--tilt));transition:transform .35s cubic-bezier(.2,.8,.3,1)}
+#story-nodes .story-node:hover .node-art,#story-nodes .story-node:focus-visible .node-art{transform:translateY(-5px) rotate(calc(var(--tilt) + 3deg)) scale(1.035)}
+#story-nodes .story-node strong{margin:7px auto 0;padding:2px 6px;display:table;font-size:13px;line-height:1.6;border-radius:12px;background:#f5ecdbd9;transform:rotate(calc(var(--tilt)*.28))}
+#story-nodes .story-node small{display:none}
+#story-nodes .node-number{left:9px;top:-1px;transform:rotate(calc(var(--tilt)*-.5))}
+.story-route .route-base{stroke:#bea17c;stroke-width:1.7;stroke-dasharray:none;opacity:.8}
+.story-route .route-progress{stroke:#c48d82;stroke-width:2;stroke-dasharray:8 180;opacity:.64;animation:wc-route-wander 18s linear infinite}
+@keyframes wc-route-wander{to{stroke-dashoffset:-564}}
+.story-map .map-label{left:23px;bottom:22px;letter-spacing:1.4px;font:10px/1.6 var(--serif);color:#a38c73;transform:rotate(-3deg)}
+.story-map .map-heart{right:24px;top:35px;transform:rotate(12deg);font-size:23px}
+.wc-click-effects .wc-user-sticker{width:76px;height:76px;transform-origin:50% 90%;animation:wc-user-peek 1350ms ease-out forwards;filter:drop-shadow(0 2px 2px #65503b20)}
+.wc-user-sticker img{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none;user-select:none}
+.wc-click-effects .wc-user-sticker-hop{animation-name:wc-user-hop}
+.wc-click-effects .wc-user-sticker-sway{animation-name:wc-user-sway}
+@keyframes wc-user-peek{0%{opacity:0;transform:translateY(9px) rotate(-7deg) scale(.45)}18%{opacity:1;transform:translateY(-3px) rotate(4deg) scale(1.03)}40%{transform:translateY(0) rotate(-2deg) scale(1)}72%{opacity:1}100%{opacity:0;transform:translateY(-18px) rotate(0) scale(.82)}}
+@keyframes wc-user-hop{0%{opacity:0;transform:translateY(8px) scale(.7,.6)}18%{opacity:1;transform:translateY(-10px) rotate(-3deg) scale(1)}32%{transform:translateY(0) scale(1.02,.98)}48%{transform:translateY(-4px) rotate(2deg) scale(1)}72%{opacity:1}100%{opacity:0;transform:translateY(-18px) scale(.84)}}
+@keyframes wc-user-sway{0%{opacity:0;transform:translateY(5px) rotate(7deg) scale(.5)}18%{opacity:1;transform:rotate(-5deg) scale(1)}36%{transform:rotate(4deg)}54%{transform:rotate(-3deg)}72%{opacity:1;transform:rotate(1deg)}100%{opacity:0;transform:translateY(-15px) scale(.82)}}
+@media(max-width:700px){
+ .story-map{height:780px;min-height:780px!important}
+ #story-nodes>.story-node{width:126px;left:calc(var(--map-x)*1% - 63px)!important;top:calc(var(--map-y)*1% - 47px)!important;--badge-size:94px}
+ #story-nodes>.story-node:nth-child(1){--map-x:24;--map-y:11;--badge-size:96px}
+ #story-nodes>.story-node:nth-child(2){--map-x:74;--map-y:25;--badge-size:92px}
+ #story-nodes>.story-node:nth-child(3){--map-x:32;--map-y:41;--badge-size:98px}
+ #story-nodes>.story-node:nth-child(4){--map-x:77;--map-y:58;--badge-size:90px}
+ #story-nodes>.story-node:nth-child(5){--map-x:24;--map-y:73;--badge-size:94px}
+ #story-nodes>.story-node:nth-child(6){--map-x:68;--map-y:87;--badge-size:96px}
+ #story-nodes .story-node strong{font-size:12px}
+ #story-nodes .node-number{left:11px;top:0}
+ .wc-click-effects .wc-user-sticker{width:64px;height:64px}
+}
+@media(prefers-reduced-motion:reduce){.story-route .route-progress{animation:none!important}.wc-user-sticker{display:none!important}}
+
+.story-map{background-blend-mode:multiply,normal}
+
+/* A grainy colored-pencil line with only three soft traveling glimmers. */
+.story-route .route-base{stroke:url(#wc-map-light-colors);stroke-width:2;opacity:.95;filter:url(#wc-map-pencil)}
+.story-route .route-progress{display:none;animation:none}
+.route-bulb-halo{fill:var(--bulb-color);filter:url(#wc-map-light-halo);opacity:.65}
+.route-bulb-core{fill:#fff5db;opacity:.95}
+@media(prefers-reduced-motion:reduce){.route-lights{display:none}}
+
+/* Hand-drawn Christmas tree: story badges become its hanging keepsakes. */
+.story-map{height:960px;min-height:960px!important}
+#story-nodes>.story-node:nth-child(1){--map-x:43;--map-y:22;--badge-size:92px;--tilt:-5deg}
+#story-nodes>.story-node:nth-child(2){--map-x:63;--map-y:33;--badge-size:94px;--tilt:4deg}
+#story-nodes>.story-node:nth-child(3){--map-x:32;--map-y:45;--badge-size:99px;--tilt:-4deg}
+#story-nodes>.story-node:nth-child(4){--map-x:73;--map-y:56;--badge-size:96px;--tilt:6deg}
+#story-nodes>.story-node:nth-child(5){--map-x:22;--map-y:68;--badge-size:100px;--tilt:-5deg}
+#story-nodes>.story-node:nth-child(6){--map-x:74;--map-y:79;--badge-size:101px;--tilt:3deg}
+.wc-tree-outline{stroke:#8ca68d!important;stroke-width:2.1;opacity:.72;filter:url(#wc-map-pencil)}
+.wc-tree-trunk{stroke:#a08068!important;stroke-width:2.5;opacity:.8}
+.wc-tree-pencil{filter:url(#wc-map-pencil)}
+.wc-tree-top{filter:drop-shadow(0 0 5px #e9d5a04a)}
+.wc-tree-foliage{filter:url(#wc-map-pencil)}
+.wc-tree-foliage path{stroke-linecap:round;stroke-linejoin:round}
+.story-route .wc-tree-outline{opacity:.18}
+.wc-tree-bauble{display:none}
+.story-route .wc-tree-rich-bauble path,.story-route .wc-tree-candy path{fill:none}
+.story-route .route-base{stroke:#ead5aa;stroke-width:2.6;opacity:.95}
+.route-bulb-halo{opacity:.85}
+.route-bulb-core{fill:#fff8dc;filter:drop-shadow(0 0 4px #ffedb3)}
+.story-map .map-label{bottom:22px;left:0;width:100%;text-align:center;transform:none;letter-spacing:1.2px}
+.story-map .map-heart{display:none}
+@media(max-width:700px){
+ #story-nodes>.story-node{width:118px;left:calc(var(--map-x)*1% - 59px)!important;top:calc(var(--map-y)*1% - 43px)!important}
+ #story-nodes>.story-node:nth-child(1){--badge-size:78px}
+ #story-nodes>.story-node:nth-child(2){--badge-size:80px}
+ #story-nodes>.story-node:nth-child(3){--badge-size:84px}
+ #story-nodes>.story-node:nth-child(4){--badge-size:82px}
+ #story-nodes>.story-node:nth-child(5){--badge-size:86px}
+ #story-nodes>.story-node:nth-child(6){--badge-size:86px}
+ #story-nodes .node-number{left:14px;top:0;transform:scale(.9)}
+ #story-nodes .story-node strong{font-size:12px;margin-top:4px}
+}

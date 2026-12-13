@@ -1,0 +1,28 @@
+#story-dialog.watercolor-fishing-dialog #story-scene{height:auto!important;min-height:0!important;width:100%;max-width:410px;aspect-ratio:1329/1774;margin:14px auto 18px;overflow:hidden;background:none;perspective:1200px;contain:layout paint}
+.watercolor-fishing-dialog #story-scene>.paper-theatre{display:none!important}
+.wc-fishing-stage{position:relative;width:100%;height:100%;aspect-ratio:1329/1774;overflow:hidden;isolation:isolate;background:#f1ecdf;transform-origin:8% 50%;animation:wc-room-unfold .9s both}
+.wc-fishing-stage .layer{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none;user-select:none}
+.wc-fishing-stage .z-base{z-index:1}.wc-fishing-stage .z-flow{z-index:2}.wc-fishing-stage .z-prop{z-index:3}.wc-fishing-stage .z-boy{z-index:4}.wc-fishing-stage .z-line{z-index:5}.wc-fishing-stage .z-fg{z-index:6}
+.wc-fishing-stage .boy-frame,.wc-fishing-stage .line-frame{visibility:hidden;opacity:0;transition:none}.wc-fishing-stage .on{visibility:visible;opacity:1}
+.wc-fishing-stage.is-paused *,.story-frozen .wc-fishing-stage *,.motion-paused .wc-fishing-stage *{animation-play-state:paused!important}
+@media(max-width:600px){#story-dialog.watercolor-fishing-dialog #story-scene{max-width:330px}.watercolor-fishing-dialog .story-paper{padding-left:16px;padding-right:16px}}
+@media(prefers-reduced-motion:reduce){.wc-fishing-stage,.wc-fishing-stage *{animation:none!important}}
+
+
+/* Highlights remain on fixed, masked river paths and follow their curves. */
+.wc-fishing-stage .wc-river-lane{fill:none;stroke:#e4f1ea;stroke-linecap:round;opacity:.68;animation:wc-river-downstream 4.4s linear infinite}
+@keyframes wc-river-downstream{from{stroke-dashoffset:0}to{stroke-dashoffset:var(--flow-distance)}}
+@media(prefers-reduced-motion:reduce){.wc-fishing-stage .wc-river-lane{animation:none!important;opacity:.24}}
+
+.wc-fishing-stage .wc-water-ripple{fill:none;stroke:#edf5ed;stroke-width:2.8;transform-box:fill-box;transform-origin:center;opacity:0;animation:wc-water-ripple 2.2s linear infinite}
+@keyframes wc-water-ripple{0%{transform:translate(0,0) scale(.65);opacity:0}20%{opacity:.65}100%{transform:translate(-10px,12px) scale(1.65);opacity:0}}
+@media(prefers-reduced-motion:reduce){.wc-fishing-stage .wc-water-ripple{animation:none!important;opacity:.2}}
+
+/* Local rock interaction and sparse foam preserve the paper-painted surface. */
+.wc-fishing-stage .wc-rock-split{fill:none;stroke:#edf5eb;stroke-width:3;stroke-linecap:round;stroke-dasharray:17 62;opacity:.75;animation:wc-rock-current .9s linear infinite}
+.wc-fishing-stage .wc-drifting-foam{fill:none;stroke:#f4f7ec;stroke-linecap:round;stroke-dasharray:2 39 5 112 2 83;opacity:.82;animation:wc-foam-current 1.65s linear infinite}
+.wc-fishing-stage .wc-drop-splash{fill:none;stroke:#f4f7ec;stroke-width:2.8;stroke-linecap:round;opacity:0;animation:wc-tiny-splash 1.15s linear infinite}
+@keyframes wc-rock-current{from{stroke-dashoffset:0}to{stroke-dashoffset:-79}}
+@keyframes wc-foam-current{from{stroke-dashoffset:0}to{stroke-dashoffset:-243}}
+@keyframes wc-tiny-splash{0%,70%,100%{opacity:0;transform:translateY(0)}12%{opacity:.7;transform:translateY(-3px)}40%{opacity:.3;transform:translateY(3px)}}
+@media(prefers-reduced-motion:reduce){.wc-fishing-stage .wc-rock-split,.wc-fishing-stage .wc-drifting-foam{animation:none!important;opacity:.25}.wc-fishing-stage .wc-drop-splash{animation:none!important;opacity:0}}

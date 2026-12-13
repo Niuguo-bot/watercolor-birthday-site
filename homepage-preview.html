@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#eee9dc">
+  <title>首页人物替换预览 · 大咪生日快乐 · 水彩版</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="stories.css">
+  <link rel="stylesheet" href="video-style.css">
+  <link rel="stylesheet" href="clay-scenes.css">
+  <link rel="stylesheet" href="map-stickers.css">
+  <link rel="stylesheet" href="papercraft.css">
+  <link rel="stylesheet" href="characters.css">
+  <link rel="stylesheet" href="scene-details.css">
+  <link rel="stylesheet" href="finishing-details.css">
+<link rel="stylesheet" href="watercolor-first.css"><link rel="stylesheet" href="watercolor-night.css"><link rel="stylesheet" href="homepage-preview/preview.css"><link rel="stylesheet" href="watercolor-room.css"><link rel="stylesheet" href="story-covers.css"></head>
+<body>
+  <svg class="svg-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+    <symbol id="rabbit" viewBox="0 0 120 100"><g stroke="#766858" stroke-width="2" stroke-linecap="round"><path d="M37 49C13-5 38-13 48 43M69 42C69-13 99-5 82 51" fill="#fff9e9"/><path d="M33 44Q60 29 87 47Q107 67 85 86Q61 100 34 85Q14 67 33 44" fill="#fff9e9"/><path d="M44 43L33 31L30 48L44 43L57 32L60 48Z" fill="#c77975"/><path d="M44 65v3m32-3v3m-22 6q6 6 12 0" fill="none"/><path d="M32 73h8m41 0h8" stroke="#dba397" stroke-width="5"/></g></symbol>
+    <symbol id="dog" viewBox="0 0 120 100"><g stroke="#766858" stroke-width="2" stroke-linejoin="round"><path d="M34 43Q10 30 13 72Q22 93 34 69M84 43Q109 31 108 72Q99 93 86 69" fill="#b78a60"/><path d="M32 42Q57 28 86 43L92 74Q82 95 59 94Q33 95 26 75Z" fill="#f5e6c9"/><path d="M40 62v5m36-5v5m-24 5q7-7 14 0l-7 7z" fill="#766858"/><path d="M59 79q-7 10-13 1m13-1q6 10 13 1" fill="none"/><path d="M33 77h7m39 0h7" stroke="#dba397" stroke-width="5"/></g></symbol>
+    <symbol id="fox" viewBox="0 0 120 100"><g stroke="#766858" stroke-width="2" stroke-linejoin="round"><path d="M25 60L25 19L49 40L73 39L96 18L96 64Q89 89 61 96Q29 90 25 60" fill="#d59b71"/><path d="M26 64Q45 59 61 78Q77 58 95 64Q87 88 61 96Q33 88 26 64" fill="#fff6e4"/><path d="M36 58l11 4m27 0l11-4m-30 20h12l-6 6z" fill="#766858"/></g></symbol>
+    <symbol id="cat" viewBox="0 0 120 100"><g stroke="#766858" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M27 59L24 21L48 38Q60 34 74 38L98 21L93 65Q92 93 61 94Q28 94 27 59" fill="#d8d9c8"/><path d="M40 63q5-8 10 0m24 0q5-8 10 0m-29 7h10l-5 6m0 0q-6 9-11 2m11-2q6 9 11 2M21 73l18 2m-17 7l16-2m45-5l18-2m-17 7l16 2" fill="none"/><path d="M49 38l4 9m9-11v10m10-8l-4 9"/></g></symbol>
+  </defs></svg>
+  <div class="ambient" aria-hidden="true"><span>✧</span><span>♡</span><span>✦</span><span>♡</span><span>✧</span><span>✦</span></div>
+  <div class="opening-gate" id="opening-gate"><div class="paper opening-card"><span class="eyebrow">一份只寄给大咪的生日手账</span><h2>有些小事，<br>想和你再过一遍。</h2><p>五段日常，一点惊喜。<br>开启后，音乐会陪你一起翻页。</p><button class="button" id="begin-story">♫ 开启回忆 <span>→</span></button></div></div>
+  <header class="topbar"><a class="brand" href="#">小咪的秘密礼物铺 <span>♡</span></a><div><button id="motion" class="quiet" aria-pressed="false">暂停动画</button><button id="music" class="music" aria-pressed="false">♫ 开启音乐</button></div></header>
+  <main id="main">
+    <section class="hero" aria-labelledby="birthday-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span></span> 一年一度 · 大咪专属营业日</p>
+        <div class="birthday-letters" aria-hidden="true"><span>H</span><span>A</span><span>P</span><span>P</span><span>Y</span><br><span>B</span><span>I</span><span>R</span><span>T</span><span>H</span><span>D</span><span>A</span><span>Y</span></div>
+        <h1 id="birthday-title">大咪，<br>生日快乐<span>！</span></h1>
+        <p class="intro">今天不用做很厉害的大人，<br>做一个负责开心的寿星就好。</p>
+        <div class="date-ticket"><span>JAN</span><strong>04</strong><div>2027 年 1 月 4 日<small>农历 · 十一月廿七</small></div><i>生日<br>限定</i></div>
+        <a class="button" href="#our-stories">先翻翻我们的故事 <span>↘</span></a>
+        <p class="hand-note">ps. 今天的惊喜，保密工作做得很好。<span>⌁</span></p>
+      </div>
+      <div class="scrapbook">
+        <span class="pencil-star">✧</span><span class="stamp">HAPPY<br>邮寄一点快乐<br>BIRTHDAY</span>
+        <figure class="polaroid paper"><span class="tape"></span><img src="assets/fb3c538049310cdf.webp" data-animated alt="可爱小熊围着生日蛋糕庆生的动图"><figcaption>今日份快乐，全部归大咪。</figcaption></figure>
+        <div class="portraits"><button class="portrait portrait-boy" aria-label="点击给寿星撒花"><img src="assets/dami-birthday-portrait.webp" alt="大咪的生日头像"><em>今日寿星</em></button><span class="drawn-heart">♡</span><button class="portrait portrait-girl" aria-label="点击送上生日爱心"><img src="assets/b26fbb2852899291.webp" alt="小咪的头像"><em>快乐赞助商</em></button></div>
+        <div class="small-note paper"><span class="tape"></span><p>生日待办清单</p><span>☑ 好好吃饭</span><span>☑ 收下快乐</span><span>☐ 拆一份神秘礼物</span><svg aria-hidden="true"><use href="#cat"/></svg></div>
+        <span class="scrap-caption">a little surprise, just for you ♡</span>
+      </div>
+    </section>
+    <div class="chapter"><span>01</span><p>我们的恋爱小地图</p><i>OUR LITTLE STORY</i></div>
+    <section id="our-stories" class="story-section" aria-labelledby="stories-title">
+      <div class="story-heading"><p class="eyebrow">把普通日子，偷偷收藏</p><h2 id="stories-title">故事不长，<br>但每一页都有我们。</h2><p>从一顿没怎么吃的火锅，<br>到后来，每个一起吃饭的周末。</p><span class="handwritten">点开小地图，回到那一天。↘</span></div>
+      <div class="story-map paper torn"><span class="tape"></span><svg class="story-route" viewBox="0 0 600 560" preserveAspectRatio="none" aria-hidden="true"><path class="route-base" d="M155 110C490 70 520 260 335 265S70 300 145 410S520 500 465 410"/><path class="route-progress" d="M155 110C490 70 520 260 335 265S70 300 145 410S520 500 465 410"/></svg><div id="story-nodes"></div><span class="map-label">OUR EVERYDAY ADVENTURES</span><span class="map-heart" aria-hidden="true">♡</span></div>
+      <div class="story-passport paper"><span>回忆收集册</span><div id="story-stamps" aria-label="已阅读故事进度"></div><p id="story-progress" role="status">六段回忆，等你慢慢拆开。</p><a class="button" href="#wish">带着这些快乐，去许愿 <span>↓</span></a></div>
+    </section>
+    <div class="chapter"><span>02</span><p>先把愿望交给烛光</p><i>MAKE A WISH</i></div>
+    <section id="wish" class="wish paper torn" aria-labelledby="wish-title"><span class="tape"></span><div class="wish-text"><p class="eyebrow">寿星请就位</p><h2 id="wish-title">闭上眼，偷偷许个愿。</h2><p>愿望不用说出来，<br>但蛋糕要记得分我一口。</p><span class="handwritten">这一次，好运站你这边。♡</span></div><div class="cake-scene"><span class="cake-spark one">✧</span><span class="cake-spark two">✦</span><div class="cake"><div class="candles"><span><i></i></span><span><i></i></span><span><i></i></span></div><div class="icing"><b>♡</b><b>♡</b><b>♡</b></div><div class="cake-base"><span>HAPPY DAY</span></div><div class="cake-plate"></div></div><button class="button" id="blow">呼——吹灭蜡烛 <span>✧</span></button><p id="wish-status" role="status">准备好了，就轻轻点一下</p></div></section>
+    <div class="chapter" id="giftChapter"><span>03</span><p>小动物替我保管的秘密</p><i>PICK YOUR LUCK</i></div>
+    <section id="gifts" class="gift-section" aria-labelledby="gift-title"><div class="section-heading"><div><p class="eyebrow">小咪的秘密货架</p><h2 id="gift-title"><span>四个盒子，</span><span>只能挑一个哦。</span></h2></div><span class="rule-stamp">限选<br><b>1</b> 份</span></div><p class="section-intro">小动物已经藏好礼物啦。跟着直觉走，选好了可不许耍赖。</p><div id="gift-grid" class="gift-grid"></div><div class="selection paper" id="selection" hidden role="status"><span>✓ 生日手气已锁定</span><strong id="selection-title"></strong><button class="text-button" id="see-again">再看一眼 →</button></div><p class="gift-footnote" id="gift-hint">— 不许偷看，不许摇盒子，尤其不许问小咪。—</p><button class="button" id="peek" hidden>好奇另外几盒？偷瞄一下 <span>↗</span></button></section>
+    <section id="all-gifts" class="paper torn archive" hidden aria-labelledby="archive-title"><span class="tape"></span><p class="eyebrow">秘密档案 · 现在可以看了</p><h2 id="archive-title">原来，盒子里藏着这些。</h2><p>选中的那份，已经给你盖好章啦。</p><div id="archive-list"></div><button class="button pink" id="finale-open">点这里，还有最后一个惊喜！ <span>↓</span></button></section>
+    <section class="end-note"><svg aria-hidden="true"><use href="#dog"/></svg><div><span class="handwritten">Dear 大咪，</span><p>新的一岁，继续吃好多顿饭，<br>去好多地方，收集好多快乐。</p><small>小咪留 · 生日限定手账</small></div><svg aria-hidden="true"><use href="#cat"/></svg></section>
+  </main>
+  <footer><span>✧</span> 今日快乐不打烊 <span>✧</span><small>HANDMADE WITH A LITTLE MISCHIEF & LOTS OF LOVE</small><button id="reset" class="quiet">重新体验这份生日惊喜 ↺</button></footer>
+  <dialog id="gift-dialog" aria-labelledby="dialog-title"><div class="dialog-paper paper torn"><button class="dialog-close" id="dialog-close" aria-label="关闭礼物卡片">×</button><span class="tape"></span><p id="dialog-kicker" class="eyebrow">大咪的生日手气 · 待揭晓</p><div id="dialog-art"></div><h2 id="dialog-title"></h2><p id="dialog-copy"></p><button id="dialog-confirm" class="button">就选它，拆开看看！ <span>✧</span></button><button id="dialog-peek" class="button" hidden>偷偷看看其它盒子的谜底 →</button><button id="dialog-cancel" class="text-button">等等，再想一下</button></div></dialog>
+  <dialog id="finale" aria-label="最后的生日祝福"><div class="finale-content"><img src="assets/8583a41abcaa8e17.webp" alt="大咪专属生日祝福，人物头像、生日小狗与烟花"><button class="button" id="finale-close">收好这份快乐，返回手账 ♡</button></div></dialog>
+  <dialog id="story-dialog" aria-labelledby="story-title"><article class="story-paper paper torn"><span class="tape"></span><button id="story-close" class="dialog-close" aria-label="关闭回忆">×</button><p id="story-kicker" class="eyebrow"></p><h2 id="story-title"></h2><div id="story-scene" class="story-scene"></div><p id="story-line" class="story-line" aria-live="polite"></p><p id="story-copy" class="story-copy"></p><div class="story-playback"><button id="story-replay" class="text-button">↺ 再看一遍</button><button id="story-pause" class="text-button" aria-pressed="false">Ⅱ 暂停这一幕</button></div><div class="story-controls"><button id="story-prev" class="text-button">← 上一页</button><span id="story-page"></span><button id="story-next" class="button">下一段回忆 →</button></div></article></dialog>
+  <div id="confetti" aria-hidden="true"></div>
+  <aside id="lyrics" class="lyrics" aria-hidden="true"><img src="assets/bcc10fe475ab91f0.webp" alt=""><div><span id="lyric-text"></span><span id="lyric-ink"></span></div></aside>
+  <audio id="audio" src="assets/0022399e091ed0de.m4a" preload="auto" autoplay loop></audio>
+  <script src="content.js"></script><script src="app.js"></script><script src="stories.js"></script><script src="video-interactions.js"></script><script src="character-art.js"></script><script src="scene-details.js"></script><script src="papercraft.js"></script><script src="finishing-details.js"></script><script src="scene-audio.js"></script>
+<script src="watercolor-first.js"></script><script src="watercolor-night.js"></script><script src="homepage-preview/preview.js"></script><script src="watercolor-room.js"></script><script src="story-covers.js"></script></body>
+</html>

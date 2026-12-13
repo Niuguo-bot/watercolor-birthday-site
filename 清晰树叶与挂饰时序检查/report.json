@@ -1,0 +1,244 @@
+{
+  "0": [
+    {
+      "opacity": 0,
+      "inert": true,
+      "tab": -1
+    },
+    {
+      "opacity": 0,
+      "inert": true,
+      "tab": -1
+    },
+    {
+      "opacity": 0,
+      "inert": true,
+      "tab": -1
+    },
+    {
+      "opacity": 0,
+      "inert": true,
+      "tab": -1
+    },
+    {
+      "opacity": 0,
+      "inert": true,
+      "tab": -1
+    },
+    {
+      "opacity": 0,
+      "inert": true,
+      "tab": -1
+    }
+  ],
+  "3": [
+    {
+      "opacity": 0,
+      "inert": true,
+      "tab": -1
+    },
+    {
+      "opacity": 0,
+      "inert": true,
+      "tab": -1
+    },
+    {
+      "opacity": 0,
+      "inert": true,
+      "tab": -1
+    },
+    {
+      "opacity": 0,
+      "inert": true,
+      "tab": -1
+    },
+    {
+      "opacity": 0,
+      "inert": true,
+      "tab": -1
+    },
+    {
+      "opacity": 0,
+      "inert": true,
+      "tab": -1
+    }
+  ],
+  "10": [
+    {
+      "opacity": 1,
+      "inert": false,
+      "tab": 0
+    },
+    {
+      "opacity": 1,
+      "inert": false,
+      "tab": 0
+    },
+    {
+      "opacity": 1,
+      "inert": false,
+      "tab": 0
+    },
+    {
+      "opacity": 1,
+      "inert": false,
+      "tab": 0
+    },
+    {
+      "opacity": 1,
+      "inert": false,
+      "tab": 0
+    },
+    {
+      "opacity": 1,
+      "inert": false,
+      "tab": 0
+    }
+  ],
+  "5.5": [
+    {
+      "opacity": 0,
+      "inert": true,
+      "tab": -1
+    },
+    {
+      "opacity": 0,
+      "inert": true,
+      "tab": -1
+    },
+    {
+      "opacity": 0,
+      "inert": true,
+      "tab": -1
+    },
+    {
+      "opacity": 0,
+      "inert": true,
+      "tab": -1
+    },
+    {
+      "opacity": 0,
+      "inert": true,
+      "tab": -1
+    },
+    {
+      "opacity": 0,
+      "inert": true,
+      "tab": -1
+    }
+  ],
+  "5.8": [
+    {
+      "opacity": 0.047,
+      "inert": true,
+      "tab": -1
+    },
+    {
+      "opacity": 0,
+      "inert": true,
+      "tab": -1
+    },
+    {
+      "opacity": 0,
+      "inert": true,
+      "tab": -1
+    },
+    {
+      "opacity": 0,
+      "inert": true,
+      "tab": -1
+    },
+    {
+      "opacity": 0,
+      "inert": true,
+      "tab": -1
+    },
+    {
+      "opacity": 0,
+      "inert": true,
+      "tab": -1
+    }
+  ],
+  "6.2": [
+    {
+      "opacity": 1,
+      "inert": false,
+      "tab": 0
+    },
+    {
+      "opacity": 0.933,
+      "inert": true,
+      "tab": -1
+    },
+    {
+      "opacity": 0.5,
+      "inert": true,
+      "tab": -1
+    },
+    {
+      "opacity": 0.067,
+      "inert": true,
+      "tab": -1
+    },
+    {
+      "opacity": 0,
+      "inert": true,
+      "tab": -1
+    },
+    {
+      "opacity": 0,
+      "inert": true,
+      "tab": -1
+    }
+  ],
+  "7.3": [
+    {
+      "opacity": 1,
+      "inert": false,
+      "tab": 0
+    },
+    {
+      "opacity": 1,
+      "inert": false,
+      "tab": 0
+    },
+    {
+      "opacity": 1,
+      "inert": false,
+      "tab": 0
+    },
+    {
+      "opacity": 1,
+      "inert": false,
+      "tab": 0
+    },
+    {
+      "opacity": 1,
+      "inert": false,
+      "tab": 0
+    },
+    {
+      "opacity": 1,
+      "inert": false,
+      "tab": 0
+    }
+  ],
+  "renderer": {
+    "active": false,
+    "still": false,
+    "elapsed": 10000,
+    "foliageRenderer": "webgl"
+  },
+  "renderCosts": [
+    20,
+    25,
+    22,
+    25,
+    24
+  ],
+  "overflow390": false,
+  "overflow320": false,
+  "storyOpens": true,
+  "reducedVisible": true,
+  "errors": []
+}

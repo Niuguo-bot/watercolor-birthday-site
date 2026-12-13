@@ -1,0 +1,35 @@
+.paper-person>.illustrated-character,.paper-hug>.illustrated-character{display:block;width:100%;height:100%;overflow:visible}
+.intro-paper-couple .paper-person+.paper-person{left:167px;animation-delay:.35s}
+.paper-person,.paper-hug{filter:drop-shadow(1px 2px 0 #96765044) drop-shadow(3px 6px 3px #71513226)}
+.theatre-5 .paper-person,.theatre-5 .paper-hug{filter:drop-shadow(1px 2px 0 #8b998d44) drop-shadow(3px 6px 3px #102b3855)}
+.intro-paper-couple .paper-person{width:145px;height:220px;top:12px}
+.moving-boy,.moving-girl{top:152px;width:155px;height:220px}
+.cook-boy,.cook-girl{top:133px;width:155px;height:220px}
+.theatre-0 .diner-boy,.theatre-0 .diner-girl{top:155px;width:201px;height:258px}
+.tank-girl{top:164px;width:168px;height:238px}
+.paper-chair{left:223px}.paper-chair.chair-pink{left:300px}
+.theatre-0 .character-hand{transform-box:fill-box;transform-origin:8% 60%;animation:character-conversation 4.8s ease-in-out infinite}
+.theatre-0 .diner-girl .character-hand{animation-delay:2.3s}
+.intro-paper-couple .character-puppet{transform-box:fill-box;transform-origin:50% 98%;animation:character-settle 7s ease-in-out infinite}
+.intro-paper-couple [data-character="girl"] .character-puppet{animation-delay:1.6s}
+.paper-car-glass img{object-fit:contain}
+.map-traveler img,.birthday-side-portrait{object-fit:contain}
+.paper-world .paper-material-grain{position:absolute;inset:1px;display:block;width:auto;height:auto;margin:0;padding:0;pointer-events:none;border-radius:inherit;background-image:url('assets/paper-fiber.png'),url('assets/paper-fiber.png');background-size:180px 180px,671px 671px;background-position:0 0,43px 71px;mix-blend-mode:multiply;opacity:.4}
+.paper-platform>.paper-material-grain{opacity:.52;filter:blur(.25px)}
+.paper-shop>.paper-material-grain,.paper-room-wall>.paper-material-grain,.paper-night-wall>.paper-material-grain,.paper-kitchen-wall>.paper-material-grain{opacity:.32}
+.paper-person,.paper-hug{filter:drop-shadow(.8px 1.3px 0 #8f6c4666) drop-shadow(4px 6px 2px #80542e30)}
+.theatre-5 .paper-person,.theatre-5 .paper-hug,.theatre-1 .paper-person{filter:drop-shadow(.8px 1.3px 0 #425d6266) drop-shadow(4px 6px 2px #102c3e55)}
+.paper-ground-lines{filter:blur(.6px);opacity:.65}
+.paper-skyline{filter:blur(.65px) drop-shadow(5px 6px 3px #18384744)}
+.paper-hills{filter:drop-shadow(5px 6px 2px #6b805d40) blur(.45px)}
+.paper-room-wall,.paper-kitchen-wall,.paper-night-wall{filter:drop-shadow(3px 4px 2px #72533420)}
+.paper-platform{box-shadow:0 6px #bca481,0 9px #dfc9a3,0 12px #9c7e59,5px 24px 18px #78502838}
+.theatre-5 .paper-platform{box-shadow:0 6px #344c52,0 9px #647b79,0 12px #293f49,5px 24px 18px #112b3c66}
+.theatre-3 .paper-platform{box-shadow:0 6px #a59c78,0 9px #d3cdb2,0 12px #8b8767,5px 24px 18px #5a6b5038}
+.paper-tank-stack{filter:drop-shadow(3px 5px 3px #142e3b66)}
+.paper-tank{box-shadow:inset 0 2px #bfded7,2px 3px #29465188}
+#story-line:empty,.memory-caption:empty{display:none!important}
+.direct-controls button[hidden]{display:none}
+@keyframes character-conversation{0%,25%,65%,100%{transform:rotate(0)}40%,50%{transform:rotate(-2.2deg)}}
+@keyframes character-settle{0%,45%,100%{transform:rotate(0)}65%,80%{transform:rotate(.4deg)}}
+@media(prefers-reduced-motion:reduce){.illustrated-character *{animation:none!important}}

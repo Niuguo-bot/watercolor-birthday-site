@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>29</title>
+<style>
+  /* ===== 基础 ===== */
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html, body {
+    height: 100%;
+    overflow: hidden;
+    background: #150e09;
+    font-family: system-ui, -apple-system, "Segoe UI", "PingFang SC", sans-serif;
+  }
+
+  body {
+    /* 手绘深褐纹理背景图铺底 */
+    background: #17100b url("assets/bg-texture.png") center / cover no-repeat;
+    opacity: 0;
+    animation: pageIn 1.4s ease-out 0.1s forwards;
+  }
+
+  @keyframes pageIn { to { opacity: 1; } }
+
+  /* 纸张颗粒 / 油画棒笔触纹理 */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.08;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E");
+    z-index: 1;
+  }
+
+  /* 暗角：把视线压向中心光圈 */
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(circle at 50% 46%, rgba(0,0,0,0) 42%, rgba(0,0,0,0.62) 100%);
+    z-index: 2;
+  }
+
+  /* ===== 舞台 ===== */
+  .stage {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 3;
+  }
+
+  /* 探照灯光圈：晃动着扫入，扫到哪里亮哪里，最后回中心定格 */
+  .spotlight {
+    position: absolute;
+    width: min(80vmin, 78%);
+    aspect-ratio: 1 / 1;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.98) 0%, rgba(246, 245, 240, 0.55) 40%, rgba(220, 214, 196, 0.16) 60%, rgba(0,0,0,0) 72%);
+    filter: blur(5px);
+    opacity: 0;
+    transform: translate(-24%, -16%) scale(0.5);
+    animation: spotOn 3.8s cubic-bezier(.25,.65,.25,1) 0.7s forwards,
+              breathe 6.5s ease-in-out 4.6s infinite;
+    pointer-events: none;
+  }
+
+  @keyframes spotOn {
+    0%   { opacity: 0;    transform: translate(-24%, -16%) scale(0.5); }
+    25%  { opacity: 1;    transform: translate(-12%, -7%)  scale(0.8); }
+    50%  { transform: translate(10%, 6%)    scale(0.93); }
+    75%  { transform: translate(-6%, 4%)   scale(0.98); }
+    90%  { transform: translate(0, 0)     scale(1); }
+    100% { opacity: 1;    transform: translate(0, 0)     scale(1); }
+  }
+
+  @keyframes breathe {
+    0%, 100% { opacity: 0.92; transform: translate(-1.6%, 0) scale(0.98); }
+    50%      { opacity: 1;    transform: translate(1.6%, 0)  scale(1.03); }
+  }
+
+  /* 柔光扩散：模糊暖光晕，无线条 */
+  .ripple {
+    position: absolute;
+    width: min(70vmin, 72%);
+    aspect-ratio: 1 / 1;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(238, 214, 168, 0.16) 0%, rgba(0,0,0,0) 65%);
+    filter: blur(8px);
+    opacity: 0;
+    pointer-events: none;
+  }
+  .ripple.r1 { animation: ripple 2.6s ease-out 3.6s infinite; }
+  .ripple.r2 { animation: ripple 2.6s ease-out 4.8s infinite; }
+
+  @keyframes ripple {
+    0%   { opacity: 0.45; transform: scale(0.7); }
+    100% { opacity: 0;    transform: scale(1.18); }
+  }
+
+  /* 卡片：光圈定格后浮现 */
+  .card-wrap {
+    position: relative;
+    width: min(80vmin, 78%);
+    aspect-ratio: 1 / 1;
+    cursor: pointer;
+    opacity: 0;
+    transform: translateY(28px) scale(0.92);
+    animation: cardReveal 1.8s cubic-bezier(.2,.7,.3,1) 4.4s forwards;
+  }
+
+  @keyframes cardReveal {
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  .card-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    /* 径向渐隐遮罩：消除方形硬边，与背景自然融合 */
+    -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 50%, transparent 76%);
+    mask-image: radial-gradient(circle at 50% 50%, #000 50%, transparent 76%);
+    filter: drop-shadow(0 20px 44px rgba(0, 0, 0, 0.6));
+    animation: cardBreathe 6.5s ease-in-out 4.6s infinite;
+  }
+
+  @keyframes cardBreathe {
+    0%, 100% { transform: scale(1); }
+    50%      { transform: scale(1.012); }
+  }
+
+  #fx {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 10;
+  }
+
+  .card-wrap { padding:0; border:0; background:transparent; font:inherit; }
+  .card-wrap:focus-visible { outline:2px dashed #f3dba9; outline-offset:10px; border-radius:50%; }
+  body.is-paused *,body.is-paused { animation-play-state:paused!important; }
+  @media(prefers-reduced-motion:reduce) {
+    body,.card-wrap,.spotlight { opacity:1;animation:none;transform:none; }
+    .card-wrap img,.ripple { animation:none; }
+  }
+</style>
+</head>
+<body>
+  <main class="stage">
+    <div class="spotlight"></div>
+    <div class="ripple r1"></div>
+    <div class="ripple r2"></div>
+
+    <button type="button" class="card-wrap" id="card" aria-label="打开生日卡片，进入生日庆祝" disabled>
+      <img src="assets/birthday-card.png" alt="Happy Birthday，29岁的生日卡片" />
+    </button>
+  </main>
+
+  <canvas id="fx"></canvas>
+
+<script>
+  /* ===== 粒子系统 ===== */
+  const canvas = document.getElementById('fx');
+  const ctx = canvas.getContext('2d');
+  const card = document.getElementById('card');
+  let particles = [];
+  let animationPaused = false;
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const embedded = parent !== window;
+  let lastFrame = 0;
+
+  function resize() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  // 光圈中心区域（用于环境光尘）
+  function spotlightCenter() {
+    return { x: canvas.width / 2, y: canvas.height * 0.46, r: Math.min(canvas.width, canvas.height) * 0.3 };
+  }
+
+  function spawn(x, y, count, burst) {
+    for (let i = 0; i < count; i++) {
+      const angle = Math.random() * Math.PI * 2;
+      const speed = burst ? (Math.random() * 2.6 + 0.8) : (Math.random() * 0.4 + 0.12);
+      particles.push({
+        x, y,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed - (burst ? 0.7 : 0.3),
+        r: Math.random() * 2.2 + 0.8,
+        life: 1,
+        decay: burst ? 0.012 : 0.006,
+        hue: Math.random() * 18 + 36,
+        rise: burst ? false : true
+      });
+    }
+  }
+
+  // 环境光尘：从光圈里缓缓上浮
+  setInterval(() => {
+    if(animationPaused || document.hidden || reducedMotion)return;
+    const c = spotlightCenter();
+    const a = Math.random() * Math.PI * 2;
+    const d = Math.random() * c.r * 0.7;
+    spawn(c.x + Math.cos(a) * d, c.y + Math.sin(a) * d, 1, false);
+  }, 320);
+
+  function tick(now = performance.now()) {
+    const step = Math.min(2.5, (now - (lastFrame || now - 16.667)) / 16.667);lastFrame=now;
+    if(animationPaused || document.hidden){requestAnimationFrame(tick);return;}
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    particles = particles.filter(p => p.life > 0);
+
+    for (const p of particles) {
+      p.x += p.vx * step;
+      p.y += p.vy * step;
+      if (p.rise) { p.vy -= 0.01; p.vx *= 0.98; }
+      else { p.vy += 0.012; }
+      p.life -= p.decay * step;
+
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = `hsla(${p.hue}, 82%, 74%, ${Math.max(p.life, 0)})`;
+      ctx.shadowColor = `hsla(${p.hue}, 90%, 70%, 0.8)`;
+      ctx.shadowBlur = 8;
+      ctx.fill();
+      ctx.shadowBlur = 0;
+    }
+    requestAnimationFrame(tick);
+  }
+  tick();
+
+  // 鼠标经过：零星微光
+  window.addEventListener('pointermove', (e) => {
+    if (!animationPaused && !reducedMotion && Math.random() < 0.3) spawn(e.clientX, e.clientY, 1, false);
+  });
+
+  // 点击：一簇暖光粒子
+  setTimeout(()=>{card.disabled=false;},reducedMotion?0:4400);
+  let opening = false;
+  card.addEventListener('click', (e) => {
+    if(animationPaused || opening)return;
+    opening = true;
+    const rect = card.getBoundingClientRect();
+    spawn(rect.left + rect.width / 2, rect.top + rect.height / 2, reducedMotion?6:28, true);
+    if(embedded)setTimeout(()=>parent.postMessage({type:"birthday-prologue-open"},"*"),reducedMotion?0:260);
+  });
+
+  addEventListener('message',event=>{
+    if(event.source!==parent||event.data?.type!=='birthday-prologue-pause')return;
+    animationPaused=!!event.data.paused;
+    document.body.classList.toggle('is-paused',animationPaused);
+  });
+  if(embedded)parent.postMessage({type:'birthday-prologue-ready'},'*');
+</script>
+</body>
+</html>
