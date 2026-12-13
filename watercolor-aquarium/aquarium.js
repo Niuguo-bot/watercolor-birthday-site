@@ -6,8 +6,30 @@
  const files={base:'room-no-fish.png',boy:'boy-cutout.png',embrace:'final-hug-cutout.png',girl:'153_girl_dim_b.png',girlShadow:'web_girl_shadow.png',robotL:'robot-left.png',robotR:'robot-right.png',robotShadow:'web_robot_shadow.png'};
  const templates=['U1','U2','U3','L1','L2','L3'];
  templates.forEach(k=>files[k]='web_fish_'+k+'.png');
- const pictures={};
- const ready=Promise.all(Object.entries(files).map(async([key,name])=>{const image=new Image();image.src=new URL(name,assets);await image.decode();pictures[key]=image;}));
+ const pictures={},assetStatus={};
+ // Load independently: an unavailable shadow or pose must never hide the whole water layer.
+ async function loadPicture(key,name){
+  for(let attempt=0;attempt<3;attempt++){
+   assetStatus[key]='loading';
+   const image=new Image(),url=new URL(name,assets);
+   if(attempt)url.searchParams.set('aquarium-retry',String(attempt));
+   try{
+    await new Promise((resolve,reject)=>{
+     const timer=setTimeout(()=>{image.onload=image.onerror=null;image.src='';reject(new Error('Image load timed out'));},12000);
+     image.onload=()=>{clearTimeout(timer);resolve();};
+     image.onerror=()=>{clearTimeout(timer);reject(new Error('Image load failed'));};
+     image.src=url.href;
+    });
+    // onload guarantees drawable pixels; decode is a performance hint, not a global gate.
+    if(image.decode)await image.decode().catch(()=>{});
+    pictures[key]=image;assetStatus[key]='ready';return;
+   }catch(error){
+    if(attempt<2)await new Promise(resolve=>setTimeout(resolve,400*(attempt+1)));
+   }
+  }
+  assetStatus[key]='failed';console.warn('Aquarium artwork unavailable:',name);
+ }
+ const ready=Promise.allSettled(Object.entries(files).map(([key,name])=>loadPicture(key,name)));
  const fish=Array.from({length:36},(_,i)=>({tank:i<18?0:1,index:i%18,type:templates[(i*5+Math.floor(i/6))%6],phase:(i*.381966)%1,period:18+(i*7%17),bob:3+i%5,scale:.55+(i%4)*.12}));
  let active=null;
  setupStoryInteraction=function(){
@@ -25,7 +47,7 @@
   const girlLayer=art.querySelector('.wc-girl'),boyLayer=art.querySelector('.wc-boy'),embraceLayer=art.querySelector('.wc-embrace');
   let characterAnimations=[],wasFrozen=false;
   const motionStats={drawCount:0,totalDrawMs:0,maxDrawMs:0};
-  let disposed=false,frame=0,last=performance.now(),drawAt=0,time=0,hugTime=null,completed=false,loaded=false;
+  let disposed=false,frame=0,last=performance.now(),drawAt=0,time=0,hugTime=null,completed=false,loaded=false,renderedImageCount=-1;
   const state={time:0,hugTime:null,pose:'watching',fishCount:36,ready:false,paused:false};window.__aquariumPreview=state;active=state;
   const button=document.getElementById('aquarium-hug');
   button.onclick=()=>{
@@ -54,7 +76,9 @@
   // Long directional swims; turn only at an inset glass edge, never at a random mid-tank waypoint.
   const routes=fish.map((f,i)=>{let seed=1597+i*7919;const random=()=>{seed^=seed<<13;seed^=seed>>>17;seed^=seed<<5;return (seed>>>0)/4294967296;};const x=.06+random()*.88,y=.08+random()*.84;return {random,x,y,fromX:x,fromY:y,toX:x,toY:y,start:-1,duration:0,hold:0,face:i%2?1:-1,direction:i%2?1:-1,turns:0,previous:time};});
   function drawFish(f){
-   const n=f.index,r=routes[f.tank*18+n],img=pictures[f.type],size=f.scale*(n%3===0?.86:1),w=img.width*size,h=img.height*size;
+   const n=f.index,r=routes[f.tank*18+n],type=pictures[f.type]?f.type:(templates.find(k=>k.startsWith(f.tank===0?'U':'L')&&pictures[k])||templates.find(k=>pictures[k])),img=pictures[type];
+   if(!img)return;
+   const size=f.scale*(n%3===0?.86:1),w=img.width*size,h=img.height*size;
    if(r.start<0||time>=r.start+r.duration+r.hold){
     r.fromX=r.x;r.fromY=r.y;
     if(r.start>=0){r.direction=-r.direction;r.turns++;}
@@ -80,7 +104,7 @@
    const y=top+insetY+r.y*Math.max(0,bottom-top-2*insetY);
    const pitch=Math.max(-.12,Math.min(.12,(r.toY-r.fromY)*.26*desired));
    ctx.save();ctx.globalAlpha=n%3===0?.72:.94;ctx.translate(x,y);ctx.rotate(pitch);
-   ctx.scale(r.face*(f.type==='U2'?-1:1),1);ctx.drawImage(img,-w/2,-h/2,w,h);ctx.restore();
+   ctx.scale(r.face*(type==='U2'?-1:1),1);ctx.drawImage(img,-w/2,-h/2,w,h);ctx.restore();
    r.screen={x,y,w,h,direction:desired,u:r.x,v:r.y,turns:r.turns};
   }
   function drawRobot(){
@@ -89,8 +113,9 @@
    const x=330+670*smooth(p),y=1585+Math.sin(p*Math.PI)*88-12*p,w=200,h=111;
    // Foreground corridor clears the union of seated, walking and final-hug silhouettes, including foot shadows.
    state.robot={x,y,goingRight,top:y-55.5,bottom:y+55.5,clearanceFromPeople:y-55.5-1484};
-   ctx.drawImage(pictures.robotShadow,x-100+8,y-25+12,200,48);
-   ctx.drawImage(goingRight?pictures.robotR:pictures.robotL,x-w/2,y-h/2,w,h);
+   if(pictures.robotShadow)ctx.drawImage(pictures.robotShadow,x-100+8,y-25+12,200,48);
+   const robot=goingRight?(pictures.robotR||pictures.robotL):(pictures.robotL||pictures.robotR);
+   if(robot)ctx.drawImage(robot,x-w/2,y-h/2,w,h);
   }
   function render(){
    ctx.setTransform(canvas.width/1329,0,0,canvas.height/1774,0,0);
@@ -106,13 +131,15 @@
    const dt=Math.min(.064,Math.max(0,(now-last)/1000));last=now;
    const frozen=paused();state.paused=frozen;
    if(frozen!==wasFrozen){art.classList.toggle('is-paused',frozen);characterAnimations.forEach(a=>frozen?a.pause():a.play());wasFrozen=frozen;}
-   if(loaded&&!frozen){if(!reduced.matches)time+=dt;if(hugTime!==null&&characterAnimations.length)hugTime=Number(characterAnimations[0].currentTime||0)/1000;}
+   loaded=Boolean(pictures.boy&&pictures.girl&&pictures.embrace);state.ready=loaded;state.assetStatus={...assetStatus};
+   if(!frozen){if(!reduced.matches)time+=dt;if(hugTime!==null&&characterAnimations.length)hugTime=Number(characterAnimations[0].currentTime||0)/1000;}
    if(hugTime!==null&&hugTime>=(reduced.matches?.3:2.2)&&!completed&&!frozen){completed=true;art.dataset.pose='hugged';legacy.classList.add('paper-complete');finishVideoMemory('');}
-   if(loaded&&!frozen&&now-drawAt>=30){const started=performance.now();render();const cost=performance.now()-started;motionStats.drawCount++;motionStats.totalDrawMs+=cost;motionStats.maxDrawMs=Math.max(motionStats.maxDrawMs,cost);drawAt=now;}
+   const imageCount=Object.keys(pictures).length;
+   if((!frozen&&now-drawAt>=30)||imageCount!==renderedImageCount){renderedImageCount=imageCount;art.classList.add('ready');const started=performance.now();render();const cost=performance.now()-started;motionStats.drawCount++;motionStats.totalDrawMs+=cost;motionStats.maxDrawMs=Math.max(motionStats.maxDrawMs,cost);drawAt=now;}
    state.time=time;state.hugTime=hugTime;state.pose=art.dataset.pose;state.motionStats=motionStats;state.fish=routes.map(r=>r.screen);
    frame=requestAnimationFrame(tick);
   };
-  ready.then(()=>{if(disposed)return;loaded=true;state.ready=true;render();art.classList.add('ready');}).catch(error=>{console.error('Aquarium preview artwork failed',error);});
+  ready.then(()=>{if(disposed)return;loaded=Boolean(pictures.boy&&pictures.girl&&pictures.embrace);state.ready=loaded;state.assetStatus={...assetStatus};render();art.classList.add('ready');});
   frame=requestAnimationFrame(tick);
   const cleanup=memoryCleanup;memoryCleanup=()=>{disposed=true;cancelAnimationFrame(frame);characterAnimations.forEach(a=>a.cancel());art.remove();cleanup();if(active===state)active=null;};
  };
