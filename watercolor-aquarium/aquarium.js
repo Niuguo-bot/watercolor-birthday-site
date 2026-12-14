@@ -45,6 +45,8 @@
   const canvas=art.querySelector('canvas'),ctx=canvas.getContext('2d',{alpha:true});
   canvas.width=820;canvas.height=Math.round(820*1774/1329);
   const girlLayer=art.querySelector('.wc-girl'),boyLayer=art.querySelector('.wc-boy'),embraceLayer=art.querySelector('.wc-embrace');
+  // Decode the transparent final pose before the transition starts.
+  embraceLayer.decode().catch(()=>{});
   let characterAnimations=[],wasFrozen=false;
   const motionStats={drawCount:0,totalDrawMs:0,maxDrawMs:0};
   let disposed=false,frame=0,last=performance.now(),drawAt=0,time=0,hugTime=null,completed=false,loaded=false,renderedImageCount=-1;
@@ -53,14 +55,14 @@
   button.onclick=()=>{
    if(button.disabled||!loaded)return;
    button.disabled=true;sceneInteracted=true;legacy.classList.add('aquarium-hugged');hugTime=0;art.dataset.pose='approaching';document.getElementById('story-line').textContent='';
-   const duration=reduced.matches?300:2200,fadeStart=reduced.matches?0:.61,fadeEnd=reduced.matches?1:.91;
+   const duration=reduced.matches?300:2200,fadeStart=reduced.matches?0:.7,fadeEnd=reduced.matches?1:.95;
    const timing={duration,fill:'forwards'};
    // Independent composited layers keep walking smooth even while the water canvas paints.
    characterAnimations=[
-    girlLayer.animate([{transform:'translate3d(0,0,0)',offset:0,easing:'cubic-bezier(.32,0,.23,1)'},{transform:'translate3d(-68.01%,0,0)',offset:.7},{transform:'translate3d(-68.01%,0,0)',offset:1}],timing),
-    girlLayer.animate([{opacity:1,offset:0},{opacity:1,offset:fadeStart},{opacity:0,offset:fadeEnd},{opacity:0,offset:1}],timing),
-    boyLayer.animate([{opacity:1,offset:0},{opacity:1,offset:fadeStart},{opacity:0,offset:fadeEnd},{opacity:0,offset:1}],timing),
-    embraceLayer.animate([{opacity:0,offset:0},{opacity:0,offset:fadeStart},{opacity:1,offset:fadeEnd},{opacity:1,offset:1}],timing)
+    girlLayer.animate([{transform:'translate3d(0,0,0)',offset:0,easing:'cubic-bezier(.36,0,.52,1)'},{transform:'translate3d(-68.01%,0,0)',offset:.7},{transform:'translate3d(-68.01%,0,0)',offset:1}],timing),
+    girlLayer.animate([{opacity:1,offset:0},{opacity:1,offset:fadeStart,easing:'ease-in-out'},{opacity:0,offset:fadeEnd},{opacity:0,offset:1}],timing),
+    boyLayer.animate([{opacity:1,offset:0},{opacity:1,offset:fadeStart,easing:'ease-in-out'},{opacity:0,offset:fadeEnd},{opacity:0,offset:1}],timing),
+    embraceLayer.animate([{opacity:0,offset:0},{opacity:0,offset:fadeStart,easing:'ease-in-out'},{opacity:1,offset:fadeEnd},{opacity:1,offset:1}],timing)
    ];
    if(paused())characterAnimations.forEach(a=>a.pause());
   };

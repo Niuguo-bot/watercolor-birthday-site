@@ -97,6 +97,7 @@ byId('finale').addEventListener('cancel',()=>queueMicrotask(syncPageLock));
 byId('finale').addEventListener('close',syncPageLock);
 byId('reset').addEventListener('click',()=>{location.reload();});
 async function startMusic(){
+  if(document.body.dataset.stage==='secret'||(!document.body.dataset.stage&&(!location.hash||location.hash==='#secret')))return;
   if(musicPending)return;
   musicPending=true;byId('music').textContent='♫ 音乐准备中…';
   try{await audio.play();}catch{byId('music').textContent='♫ 点此重试音乐';}finally{musicPending=false;}
@@ -115,7 +116,7 @@ function updateLyrics(){
 }
 updateLyrics();
 byId('begin-story').addEventListener('click',()=>{byId('opening-gate').hidden=true;audio.currentTime=0;startMusic();});
-audio.play().then(()=>{byId('opening-gate').hidden=true;}).catch(()=>{});
+if(location.hash&&location.hash!=='#secret')audio.play().then(()=>{byId('opening-gate').hidden=true;}).catch(()=>{});
 const animationFrames=new Map();
 byId('motion').addEventListener('click',()=>{
   const paused=document.body.classList.toggle('motion-paused');

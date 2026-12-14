@@ -1,0 +1,6 @@
+#story-dialog.wc-kitchen-open #story-scene{height:auto!important;min-height:0!important;width:100%;max-width:min(410px,45svh);aspect-ratio:1329/1774;margin:12px auto;overflow:hidden;background:none;contain:layout paint}
+.wc-kitchen{position:relative;width:100%;aspect-ratio:1329/1774;overflow:hidden;isolation:isolate;transform-origin:8% 50%;animation:wc-room-unfold .9s both;background:#f4e7d4;border-radius:7px;cursor:pointer}
+.wc-kitchen>img,.wc-kitchen>i{position:absolute;pointer-events:none;user-select:none;max-width:none}
+.wc-kitchen>[hidden]{display:none!important}.wc-kitchen>i{color:#c86346;text-shadow:0 1px white;font:22px serif}
+.wc-kitchen-open [data-dish]{touch-action:none}.wc-kitchen-open [data-dish][aria-pressed=true]{background:#a65339;color:white}
+@media(prefers-reduced-motion:reduce){.wc-kitchen{animation:none}}

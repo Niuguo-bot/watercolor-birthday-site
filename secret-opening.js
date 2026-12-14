@@ -27,7 +27,7 @@
  document.querySelector('[data-stage-link=intro]').textContent='生日首页';
  // The shared navigation listener calls the wrapped stage switch above.
  document.querySelector('#music').addEventListener('click',()=>musicTouched=true);
- const music=()=>{if(audio.paused&&!musicTouched)startMusic()};
+ const music=()=>{}; // The opening uses computer ambience; music begins on the next page.
  function setPhase(next){phase=next;phaseAt=elapsed;scene.dataset.phase=next;}
  let poseTurned=false,poseAnimations=[],poseFrozen=false;
  function pose(turn,instant=false){
