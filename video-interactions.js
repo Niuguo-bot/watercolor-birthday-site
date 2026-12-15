@@ -20,7 +20,7 @@ introCopy.className='video-intro-copy';
 introCopy.innerHTML='<span class="video-tag">OUR EVERYDAY</span><p class="paper-label">大咪，生日快乐。<br>翻一翻我们平时的日子。</p><p class="paper-subtitle">从一顿没怎么吃的火锅，<br>到每个两个人一起过的周末。</p>';
 document.querySelector('.hero').append(introCopy);
 const introButton=document.querySelector('.hero-copy>.button');
-introButton.innerHTML='从第一顿饭开始 <span>✦</span>';
+introButton.innerHTML='进入我们的世界 <span>✦</span>';
 introButton.href='#map';
 introButton.addEventListener('click',event=>{event.preventDefault();if(audio.paused)startMusic();goVideoStage('map');});
 document.querySelector('.story-heading h2').textContent='我们的日常地图';
