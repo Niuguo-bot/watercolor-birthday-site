@@ -25,7 +25,7 @@ const paint=layered?canvas.getContext('2d'):null,layerImages={};
 let bodyAngles=[0,0];
 function drawLayers(turn){
  paint.setTransform(canvas.width/864,0,0,canvas.height/1152,0,0);paint.clearRect(0,0,864,1152);
- if(original){paint.drawImage(image,0,0);return;}
+ if(original||usePainting){paint.drawImage(image,0,0);return;}
  paint.drawImage(layerImages.background,0,0);
  const active=started>=0&&progress()<1;
  const talk=active?Math.sin((time-started)*2.8):0;
@@ -102,7 +102,7 @@ function drawClock(active,p){ctx.save();ctx.translate(213,214);ctx.shadowColor='
  for(let i=0;i<12;i++){ctx.save();ctx.rotate(i*Math.PI/6);ctx.beginPath();ctx.moveTo(0,-38);ctx.lineTo(0,-33);ctx.lineWidth=2;ctx.stroke();ctx.restore();}
  for(const [length,angle,width] of [[23,-.7+p*4.2,4],[34,.8+p*Math.PI*12,2.5]]){ctx.save();ctx.rotate(angle);ctx.strokeStyle='#765541';ctx.lineWidth=width;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(0,5);ctx.lineTo(0,-length);ctx.stroke();ctx.restore();}ctx.fillStyle='#a34a38';ctx.beginPath();ctx.arc(0,0,4,0,Math.PI*2);ctx.fill();
  if(active){ctx.strokeStyle='#ba725b';ctx.lineWidth=2;ctx.beginPath();ctx.arc(0,0,57,time*2,time*2+Math.PI*1.2);ctx.stroke();}ctx.restore();}
-function drawResponse(who){ctx.save();ctx.translate(who===0?405:479,who===0?398:444);ctx.translate(0,Math.sin(time*3)*3);ctx.fillStyle='#f6ebd7';ctx.strokeStyle='#b89978';ctx.lineWidth=1.5;ctx.beginPath();ctx.roundRect(-37,-22,74,42,18);ctx.fill();ctx.stroke();ctx.beginPath();ctx.moveTo(who===0?-28:28,15);ctx.lineTo(who===0?-41:41,30);ctx.lineTo(who===0?-10:10,19);ctx.fill();for(let i=0;i<3;i++){ctx.fillStyle='#a37759';ctx.beginPath();ctx.arc(-17+i*17,-1+Math.sin(time*7-i)*3,3.5,0,Math.PI*2);ctx.fill();}ctx.restore();}
+function drawResponse(who){ctx.save();ctx.translate(who===0?405:479,who===0?398:444);ctx.translate(0,Math.sin(time*3)*3);ctx.fillStyle='#f6ebd7';ctx.strokeStyle='#b89978';ctx.lineWidth=1.5;ctx.beginPath();if(ctx.roundRect)ctx.roundRect(-37,-22,74,42,18);else ctx.rect(-37,-22,74,42);ctx.fill();ctx.stroke();ctx.beginPath();ctx.moveTo(who===0?-28:28,15);ctx.lineTo(who===0?-41:41,30);ctx.lineTo(who===0?-10:10,19);ctx.fill();for(let i=0;i<3;i++){ctx.fillStyle='#a37759';ctx.beginPath();ctx.arc(-17+i*17,-1+Math.sin(time*7-i)*3,3.5,0,Math.PI*2);ctx.fill();}ctx.restore();}
 function loop(now){if(last&&!paused&&!original&&!document.hidden)time+=Math.min((now-last)/1000,.25);last=now;draw();requestAnimationFrame(loop);}
 function updatePlay(){$('play').textContent=paused?'▶ 播放画面':'Ⅱ 暂停画面';$('play').setAttribute('aria-pressed',String(paused));if(paused||original||document.hidden)sound.pause();else if(audioEnabled)sound.play().catch(()=>{$('status').textContent='请再次点击开启火锅声。';});}
 $('play').onclick=()=>{paused=!paused;updatePlay();};
@@ -113,5 +113,28 @@ $('pot').onclick=()=>{if(original)return;paused=reduced.matches;boost=time;burst
 for(const who of ['boy','girl'])$(who).onclick=()=>{if(original)return;paused=reduced.matches;if(who==='boy')boyCue=time;else girlCue=time;burst(who==='boy'?295:585,670);updatePlay();$('status').textContent=who==='boy'?'你接着说，我听着。':'我接着说，你听着。';};
 $('sound').onclick=async()=>{audioEnabled=!audioEnabled;$('sound').setAttribute('aria-pressed',String(audioEnabled));$('sound').textContent=audioEnabled?'♫ 关闭火锅声':'♫ 开启火锅声';if(!audioEnabled)sound.pause();else if(!paused&&!original){try{await sound.play();}catch{$('status').textContent='声音暂未播放，请再次点击。';}}};
 document.addEventListener('visibilitychange',updatePlay);document.addEventListener('keydown',e=>{if(e.code==='Space'&&e.target===document.body){e.preventDefault();$('play').click();}});
-async function prepare(){if(layered){const files={background:'background-edgefill.png',boy:'boy-cutout.png',girl:'girl-cutout.png'};if(rigged)for(const name of ['boy','girl'])for(const part of ['Head','Body','Arm'])files[name+part]=name+'-'+part.toLowerCase()+'.png';await Promise.all(Object.entries(files).map(async([name,file])=>{const img=new Image();img.src='assets/'+file;await img.decode();layerImages[name]=img;}));}init();}
-if(image.complete&&image.naturalWidth)prepare();else image.addEventListener('load',prepare,{once:true});
+let usePainting=false;
+async function loadArt(img,file){
+ for(let attempt=0;attempt<2;attempt++){
+  if(attempt||img!==image)img.src='assets/'+file+(attempt?'?retry=1':'');
+  let timer;
+  try{
+   await Promise.race([img.decode(),new Promise((_,reject)=>{timer=setTimeout(reject,4500);})]);
+   return img;
+  }catch{if(img.complete&&img.naturalWidth)return img;}
+  finally{clearTimeout(timer);}
+ }
+ return null;
+}
+async function prepare(){
+ const files=layered?{background:'background-edgefill.png'}:{};
+ if(layered&&rigged){
+  for(const name of ['boy','girl'])for(const part of ['Head','Body'])files[name+part]=name+'-'+part.toLowerCase()+'.png';
+  files.boyArm='boy-arm.png';
+ }else if(layered){files.boy='boy-cutout.png';files.girl='girl-cutout.png';}
+ const [base,...layers]=await Promise.all([loadArt(image,'original.png'),...Object.entries(files).map(async([key,file])=>layerImages[key]=await loadArt(new Image(),file))]);
+ if(!base)return;
+ usePainting=layers.some(img=>!img);
+ init();
+}
+prepare();
