@@ -11,7 +11,7 @@ sceneBedAudio.loop=true;
 sceneBedAudio.preload='metadata';
 sceneBedAudio.volume=.28;
 const sceneBedTracks=['restaurant','street',null,'creek',null,null];
-const musicBaseVolume=.14;
+const musicBaseVolume=.098;
 audio.volume=musicBaseVolume;
 const volumeFades=new Map();
 function fadeSceneVolume(track,target,duration=700,done){
@@ -50,7 +50,7 @@ function balanceSceneAudio(){
  const monitorReady=environmentScene!==2||storyDialog.querySelector('.home-monitor.placed');
  const hasSound=sceneActive&&((environmentTracks[environmentScene]&&monitorReady&&!environmentAudio.ended)||sceneBedTracks[environmentScene]);
  if(sceneActive&&sceneBedTracks[environmentScene])fadeSceneVolume(sceneBedAudio,hornActive?.09:environmentScene===1?.42:.28);
- fadeSceneVolume(audio,hornActive&&sceneActive?Math.min(musicBaseVolume,.05):hasSound?Math.min(musicBaseVolume,.09):musicBaseVolume,hornActive?400:1100);
+ fadeSceneVolume(audio,hornActive&&sceneActive?Math.min(musicBaseVolume,.035):hasSound?Math.min(musicBaseVolume,.063):musicBaseVolume,hornActive?400:1100);
 }
 for(const track of [environmentAudio,sceneBedAudio,carHornAudio])for(const eventName of ['playing','pause','ended'])track.addEventListener(eventName,balanceSceneAudio);
 let environmentScene=-1;
