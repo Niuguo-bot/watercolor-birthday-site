@@ -31,15 +31,16 @@ const birthdayLetter=document.querySelector('#birthday-letter');
 birthdayLetter.querySelector('h2').textContent='写给你。';
 birthdayLetter.querySelectorAll('p').forEach(paragraph=>paragraph.remove());
 const letterCopy=[
- '我是个占有欲很强的人',
- '我无数次难过，我们相见恨晚',
- '我常常害怕自己在恋爱中迷失',
- '后来想明白了',
- '这种迷醉，是奢侈品',
- '也许我并没有把你当作全世界',
- '但你是我幸福的中心',
- '我的船停靠在你的岸',
- '你的藤蔓长在我的荒原'
+ '我一直有一种措辞的执着',
+ '无数次思考适当的表达',
+ '却发现无从开口',
+ '面对真正真挚的内心',
+ '好像任何修饰都是多余',
+ '我想真正的爱或许就是',
+ '盛大庆祝所爱之人的日常',
+ '也许我们不过是渺小的一粒尘埃',
+ '是别人眼中匆匆一瞥的过客',
+ '但这颗尘埃愿与你一起漂浮游荡'
 ];
 letterCopy.forEach(line=>{const paragraph=document.createElement('p');paragraph.textContent=line;birthdayLetter.insertBefore(paragraph,birthdayLetter.querySelector('#birthday-to-gifts'));});
 document.querySelector('#collection-copy').hidden=true;
