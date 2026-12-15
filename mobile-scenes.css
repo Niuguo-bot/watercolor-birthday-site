@@ -4,7 +4,10 @@
 #story-dialog.watercolor-room-dialog{--edge:url('watercolor-room/assets/room-empty.png');--sky:#c69971;--floor:#ecd1ad}
 #story-dialog.watercolor-fishing-dialog{--edge:url('watercolor-fishing/assets/base-clean.png');--sky:#60775b;--floor:#bbd4c9}
 #story-dialog.wc-kitchen-open{--edge:url('watercolor-kitchen/original.png');--sky:#b48660;--floor:#f0d7b2}
-#story-dialog.watercolor-aquarium-dialog{--edge:url('watercolor-aquarium/assets/room-no-fish.png');--sky:#141b23;--floor:#191f25}
+#story-dialog.watercolor-aquarium-dialog{--sky:#f5dfc5;--floor:#fbebd8}
+#story-dialog.watercolor-aquarium-dialog[open] .story-paper:before{background:linear-gradient(var(--floor),var(--sky) 19%,#ab9180 44%,#76635c)}
+#story-dialog.watercolor-aquarium-dialog[open] .story-paper:after{background:linear-gradient(#76635c,#b49c8c 53%,var(--sky) 80%,var(--floor))}
+#story-dialog.watercolor-aquarium-dialog[open] #story-scene{mask-image:linear-gradient(transparent,#000 8%,#000 96%,transparent),linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask-composite:intersect}
 #story-dialog[open] #story-actions .direct-controls{display:flex;justify-content:center;gap:6px;flex-wrap:wrap}
 #story-dialog[open] #story-actions{max-width:100%!important}
 #story-dialog[open] #story-actions button{min-height:42px;font-size:clamp(12px,3.6vw,15px)!important;white-space:nowrap}
