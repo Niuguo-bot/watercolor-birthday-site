@@ -1,0 +1,40 @@
+@media(max-width:670px){
+#story-dialog.watercolor-dialog{--edge:url('watercolor-first/assets/original.png');--sky:#994835;--floor:#f2daba}
+#story-dialog.watercolor-night-dialog{--edge:url('watercolor-night/assets/background.webp');--sky:#22243a;--floor:#363447}
+#story-dialog.watercolor-room-dialog{--edge:url('watercolor-room/assets/room-empty.png');--sky:#c69971;--floor:#ecd1ad}
+#story-dialog.watercolor-fishing-dialog{--edge:url('watercolor-fishing/assets/base-clean.png');--sky:#60775b;--floor:#bbd4c9}
+#story-dialog.wc-kitchen-open{--edge:url('watercolor-kitchen/original.png');--sky:#b48660;--floor:#f0d7b2}
+#story-dialog.watercolor-aquarium-dialog{--edge:url('watercolor-aquarium/assets/room-no-fish.png');--sky:#141b23;--floor:#191f25}
+#story-dialog[open] #story-actions .direct-controls{display:flex;justify-content:center;gap:6px;flex-wrap:wrap}
+#story-dialog[open] #story-actions{max-width:100%!important}
+#story-dialog[open] #story-actions button{min-height:42px;font-size:clamp(12px,3.6vw,15px)!important;white-space:nowrap}
+#story-dialog[open] #story-actions button:is([data-furniture],[data-dish]):disabled{opacity:.5!important}
+#story-dialog[open]:has(#collect-memory:enabled) #story-actions{display:none!important}
+#story-dialog.watercolor-night-dialog[open] #story-copy{background:none!important;color:#fff3df!important;text-shadow:0 1px 3px #272436!important}
+#story-dialog[open]{width:100vw!important;height:100dvh!important;max-width:none!important;max-height:none!important;inset:0!important;padding:0!important;margin:0!important;border:none!important;border-radius:0!important;overflow:hidden!important;background:#efddc3;animation:none!important}
+#story-dialog[open] .story-paper{--top:max(8px,env(safe-area-inset-top));--bot:max(10px,env(safe-area-inset-bottom));--art:min(100vw, (100dvh - 147px - var(--top) - var(--bot)) * .75);position:relative!important;display:grid!important;grid-template-columns:100%;grid-template-rows:minmax(48px,1fr) calc(var(--art) * 4 / 3) minmax(48px,.42fr) minmax(51px,.58fr);place-items:center;box-sizing:border-box;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;overflow:hidden!important;margin:0!important;padding:var(--top) 0 var(--bot)!important;clip-path:none!important;transform:none!important;animation:none!important;border:0!important;border-radius:0!important;background:var(--floor)!important;isolation:isolate;box-shadow:none!important}
+#story-dialog[open] .story-paper:before,#story-dialog[open] .story-paper:after{content:'';display:block;position:absolute;inset:-14px;bottom:48%;pointer-events:none;z-index:-2;background:linear-gradient(var(--sky),transparent 39%),var(--edge) center top/100% 3000% no-repeat;filter:blur(9px);opacity:.9;transform:none}
+#story-dialog[open] .story-paper:after{inset:48% -14px -14px;background:linear-gradient(transparent 32%,var(--floor) 74%),var(--edge) center bottom/100% 3000%;filter:blur(9px)}
+#story-dialog[open] .fibers{position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.23;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='p'%3E%3CfeTurbulence baseFrequency='.58' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E");mix-blend-mode:multiply}
+#story-dialog[open] #story-scene{grid-area:2/1;width:var(--art)!important;height:100%!important;max-width:none!important;max-height:none!important;margin:0!important;box-shadow:none!important;mask-image:linear-gradient(transparent,#000 4%,#000 96%,transparent)}
+#story-dialog[open] .watercolor-theatre{box-shadow:none!important}
+#story-dialog[open] #story-title{grid-area:1/1;padding:0 92px;text-align:center;max-width:100%;box-sizing:border-box;margin:0!important;font:clamp(14px,4.6vw,22px)/1.3 var(--serif);letter-spacing:.16em;background:none!important;color:#fff3dc;text-shadow:0 1px 4px #653421;animation:chapterTitle 2.9s both!important;pointer-events:none}
+@keyframes chapterTitle{0%,100%{opacity:0}12%,81%{opacity:1}}
+#story-dialog[open] #story-copy{grid-area:3/1;white-space:pre-line;margin:0!important;background:radial-gradient(ellipse,#f4dbbcbb,transparent 72%);width:100%;color:#472517;text-shadow:0 1px 3px #fff4df;font-size:13px;line-height:1.65}
+#story-dialog[open] :is(#story-actions,#collect-memory){grid-area:4/1;margin:0!important;align-self:center;justify-self:center;width:max-content!important;animation:sceneReveal .35s both!important}
+#story-dialog[open] #story-actions{animation-delay:1.35s!important}
+#story-dialog[open] #collect-memory:disabled{display:none!important}
+#story-dialog[open] #story-actions button{padding:10px clamp(7px,2.6vw,18px)!important;border-radius:5px;background:#fff0d9!important;color:#783f2d!important;box-shadow:0 3px 8px #62342032;transition:opacity .24s}
+#story-dialog[open] #story-actions button:disabled{opacity:0!important;pointer-events:none}
+@keyframes sceneReveal{from{opacity:0;visibility:hidden;translate:0 4px}to{opacity:1;visibility:visible;translate:0}}
+#story-dialog[open] :is(#story-close,.scene-more){position:absolute!important;top:var(--top)!important;right:8px!important;border:0!important;border-radius:50%!important;background:#fff3dfdf!important;width:38px!important;height:38px!important;padding:0!important;color:#704331!important;display:grid!important;place-items:center;z-index:12;font:22px/1 Georgia;transform:none!important}
+#story-dialog[open] .story-paper button.scene-more#scene-more{right:52px!important;font-size:17px;letter-spacing:1px}
+#story-dialog[open] .story-playback{position:absolute;top:calc(var(--top) + 44px);right:12px;z-index:15;background:#fff3e2;box-shadow:0 5px 18px #43231630;border-radius:8px;display:none!important;margin:0!important;padding:10px 15px}
+#story-dialog[open] .scene-more[aria-expanded=true]~.story-playback{display:flex!important;flex-direction:column;gap:10px}
+#story-dialog[open] .story-playback button{min-height:34px}
+#story-dialog[open] #collect-memory:disabled .button-paper-doll{display:none!important}
+#story-dialog[open] #story-actions .direct-controls:has(#wc-night-play:disabled){visibility:hidden}
+@media(max-height:710px){#story-dialog[open] #story-copy{font-size:12px;line-height:1.45}#story-dialog[open] #story-title{font-size:min(18px,4.5vw)}}
+@media(max-width:320px){#story-dialog[open] #story-title{font-size:14px;padding:0 92px 0 60px}}
+}
+.scene-more{display:none}
